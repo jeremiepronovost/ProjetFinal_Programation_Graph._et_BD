@@ -29,6 +29,8 @@
             MainPage.xaml rather than here so you can use Page features such as
             navigation events and the Loaded lifecycle.
         -->
+
+        <!-- TEST JORDAN  -->
         <Frame x:Name="RootFrame" Grid.Row="1" />
     </Grid>
 </Window>
