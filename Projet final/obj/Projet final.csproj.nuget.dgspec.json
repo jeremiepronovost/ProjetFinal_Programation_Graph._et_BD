@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Projet final.csproj": {}
+    "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Projet final.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Projet final.csproj": {
+    "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Projet final.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Projet final.csproj",
+        "projectUniqueName": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Projet final.csproj",
         "projectName": "Projet final",
-        "projectPath": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Projet final.csproj",
-        "packagesPath": "C:\\Users\\Utilisateur\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\obj\\",
+        "projectPath": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Projet final.csproj",
+        "packagesPath": "C:\\Users\\crava\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Utilisateur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\crava\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -45,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0-windows10.0.26100.0": {
@@ -79,19 +79,19 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
-              "version": "[10.0.11, 10.0.11]"
+              "version": "[10.0.15, 10.0.15]"
             },
             {
               "name": "Microsoft.NETCore.App.Runtime.win-x64",
-              "version": "[10.0.11, 10.0.11]"
+              "version": "[10.0.15, 10.0.15]"
             },
             {
               "name": "Microsoft.Windows.SDK.NET.Ref",
-              "version": "[10.0.26100.57, 10.0.26100.57]"
+              "version": "[10.0.26100.87, 10.0.26100.87]"
             },
             {
               "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
-              "version": "[10.0.11, 10.0.11]"
+              "version": "[10.0.15, 10.0.15]"
             }
           ],
           "frameworkReferences": {
@@ -102,7 +102,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Projet final")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e4756a1b19bb01b2c9c7609914b2a3902ab247c1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+15ee1a1c2f31a0d4bfed07056212126e1f70b6a4")]
 [assembly: System.Reflection.AssemblyProductAttribute("Projet final")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Projet final")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
