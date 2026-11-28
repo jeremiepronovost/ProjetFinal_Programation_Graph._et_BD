@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
-public class Class1
+namespace Projet_final.Models
 {
-	public Class1()
-	{
-	}
+    internal class Adherent
+    {
+    }
 }

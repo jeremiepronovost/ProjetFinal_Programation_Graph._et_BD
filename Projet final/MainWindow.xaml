@@ -1,36 +1,255 @@
-<?xml version="1.0" encoding="utf-8" ?>
 <Window
     x:Class="Projet_final.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:Projet_final"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="Projet final"
-    mc:Ignorable="d">
-    <Window.SystemBackdrop>
-        <MicaBackdrop />
-    </Window.SystemBackdrop>
+    mc:Ignorable="d"
+    Title="Centre de loisirs">
 
-    <Grid>
+    <Grid x:Name="gridPrincipal"
+          Background="#F8F9F8"
+          RequestedTheme="Light">
+
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
+            <RowDefinition Height="65"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TitleBar x:Name="AppTitleBar" Title="Projet final">
-            <TitleBar.IconSource>
-                <ImageIconSource ImageSource="Assets/AppIcon.ico" />
-            </TitleBar.IconSource>
-        </TitleBar>
 
-        <!--
-            The Frame hosts pages for your application content. Add your UI to
-            MainPage.xaml rather than here so you can use Page features such as
-            navigation events and the Loaded lifecycle.
-        -->
+        <!-- BARRE SUPERIEURE -->
 
-        <!-- TEST JORDAN  -->
-        <Frame x:Name="RootFrame" Grid.Row="1" />
+        <Grid Grid.Row="0"
+              Background="#15382F"
+              Padding="20,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Logo et nom du centre -->
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="12"
+                        VerticalAlignment="Center">
+
+                <Path Data="M 1,19 L 7,3 L 12,13 L 16,6 L 23,19 Z"
+                      Stroke="#86EFAC"
+                      StrokeThickness="1.8"
+                      Width="25"
+                      Height="25"
+                      Stretch="Uniform"/>
+
+                <TextBlock Text="Centre de loisirs"
+                           Foreground="White"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+
+            </StackPanel>
+
+
+            <!-- Menu de connexion -->
+
+            <Button x:Name="btnConnexion"
+                    Grid.Column="1"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Foreground="White"
+                    VerticalAlignment="Center"
+                    Padding="12,8">
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10">
+
+                    <FontIcon Glyph="&#xE77B;"
+                              FontSize="16"
+                              Foreground="White"/>
+
+                    <TextBlock x:Name="tbUtilisateur"
+                               Text="Se connecter"
+                               Foreground="White"
+                               VerticalAlignment="Center"/>
+
+                </StackPanel>
+
+                <Button.Flyout>
+
+                    <MenuFlyout x:Name="flyoutConnexion">
+
+                        <MenuFlyoutItem
+                            x:Name="mfiConnexionAdherent"
+                            Text="Connexion adhérent"
+                            Icon="Contact"
+                            Click="mfiConnexionAdherent_Click"/>
+
+                        <MenuFlyoutItem
+                            x:Name="mfiConnexionAdministrateur"
+                            Text="Connexion administrateur"
+                            Icon="Permissions"
+                            Click="mfiConnexionAdministrateur_Click"/>
+
+                    </MenuFlyout>
+
+                </Button.Flyout>
+
+            </Button>
+
+        </Grid>
+
+
+        <!-- NAVIGATION PRINCIPALE -->
+
+        <NavigationView
+            x:Name="navView"
+            Grid.Row="1"
+            Background="#F8F9F8"
+            PaneDisplayMode="Left"
+            IsPaneOpen="True"
+            IsPaneToggleButtonVisible="False"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
+            OpenPaneLength="215"
+            ItemInvoked="navView_ItemInvoked">
+
+            <!-- Personnalisation des couleurs du menu -->
+
+            <NavigationView.Resources>
+
+                <SolidColorBrush
+                    x:Key="NavigationViewExpandedPaneBackground"
+                    Color="#EFF3F1"/>
+
+                <SolidColorBrush
+                    x:Key="NavigationViewItemBackgroundSelected"
+                    Color="#D9E8DF"/>
+
+                <SolidColorBrush
+                    x:Key="NavigationViewItemBackgroundSelectedPointerOver"
+                    Color="#D1E3D8"/>
+
+                <SolidColorBrush
+                    x:Key="NavigationViewItemBackgroundPointerOver"
+                    Color="#E4ECE7"/>
+
+                <SolidColorBrush
+                    x:Key="NavigationViewSelectionIndicatorForeground"
+                    Color="#166534"/>
+
+            </NavigationView.Resources>
+
+
+            <NavigationView.MenuItems>
+
+                <!-- MENU PUBLIC -->
+
+                <NavigationViewItemHeader
+                    Content="MENU PRINCIPAL"/>
+
+                <NavigationViewItem
+                    x:Name="nviCatalogue"
+                    Content="Catalogue"
+                    Icon="AllApps"
+                    Tag="catalogue"/>
+
+                <NavigationViewItem
+                    x:Name="nviConnexion"
+                    Content="Connexion"
+                    Tag="connexion"
+                    SelectsOnInvoked="False">
+
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE77B;"/>
+                    </NavigationViewItem.Icon>
+
+                </NavigationViewItem>
+
+
+                <!-- MENU ADHERENT -->
+
+                <NavigationViewItem
+                    x:Name="nviMesInscriptions"
+                    Content="Mes inscriptions"
+                    Icon="Calendar"
+                    Tag="mesInscriptions"
+                    Visibility="Collapsed"/>
+
+
+                <!-- MENU ADMINISTRATEUR -->
+
+                <NavigationViewItemHeader
+                    x:Name="nvihAdministration"
+                    Content="ADMINISTRATION"
+                    Visibility="Collapsed"/>
+
+                <NavigationViewItem
+                    x:Name="nviAdherents"
+                    Content="Adhérents"
+                    Icon="People"
+                    Tag="adherents"
+                    Visibility="Collapsed"/>
+
+                <NavigationViewItem
+                    x:Name="nviActivites"
+                    Content="Activités"
+                    Icon="AllApps"
+                    Tag="activites"
+                    Visibility="Collapsed"/>
+
+                <NavigationViewItem
+                    x:Name="nviCategories"
+                    Content="Catégories"
+                    Icon="Folder"
+                    Tag="categories"
+                    Visibility="Collapsed"/>
+
+                <NavigationViewItem
+                    x:Name="nviAdministrateurs"
+                    Content="Administrateurs"
+                    Icon="Permissions"
+                    Tag="administrateurs"
+                    Visibility="Collapsed"/>
+
+                <NavigationViewItem
+                    x:Name="nviStatistiques"
+                    Content="Statistiques"
+                    Icon="Preview"
+                    Tag="statistiques"
+                    Visibility="Collapsed"/>
+
+                <NavigationViewItem
+                    x:Name="nviExportation"
+                    Content="Exportation"
+                    Icon="Download"
+                    Tag="exportation"
+                    Visibility="Collapsed"/>
+
+            </NavigationView.MenuItems>
+
+
+            <!-- MENU INFERIEUR -->
+
+            <NavigationView.FooterMenuItems>
+
+                <NavigationViewItem
+                    x:Name="nviDeconnexion"
+                    Content="Déconnexion"
+                    Icon="Cancel"
+                    Tag="deconnexion"
+                    SelectsOnInvoked="False"
+                    Visibility="Collapsed"/>
+
+            </NavigationView.FooterMenuItems>
+
+
+            <!-- Conteneur des différentes pages -->
+
+            <Frame x:Name="mainFrame"/>
+
+        </NavigationView>
+
     </Grid>
+
 </Window>

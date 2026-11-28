@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
@@ -15,6 +15,27 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Dialogs\ConnexionAdherentDialog.xaml" />
+    <None Remove="Dialogs\ConnexionAdministrateurDialog.xaml" />
+    <None Remove="Pages\Administration\Activites\ActivitesPage.xaml" />
+    <None Remove="Pages\Administration\Activites\DetailsActivitePage.xaml" />
+    <None Remove="Pages\Administration\Activites\ModifierActivitePage.xaml" />
+    <None Remove="Pages\Administration\Activites\NouvelleActivitePage.xaml" />
+    <None Remove="Pages\Administration\Adherents\AdherentsPage.xaml" />
+    <None Remove="Pages\Administration\Adherents\DetailsAdherentPage.xaml" />
+    <None Remove="Pages\Administration\Adherents\ModifierAdherentPage.xaml" />
+    <None Remove="Pages\Administration\Adherents\NouveauAdherentPage.xaml" />
+    <None Remove="Pages\Administration\Administrateurs\NouvelAdministrateurPage.xaml" />
+    <None Remove="Pages\Administration\Categories\CategoriesPage.xaml" />
+    <None Remove="Pages\Administration\Seances\DetailsSeancePage.xaml" />
+    <None Remove="Pages\Administration\Seances\ModifierSeancePage.xaml" />
+    <None Remove="Pages\Administration\Seances\NouvelleSeancePage.xaml" />
+    <None Remove="Pages\Administration\Statistiques\StatistiquesPage.xaml" />
+    <None Remove="Pages\CataloguePage.xaml" />
+    <None Remove="Pages\Public\CataloguePage.xaml" />
+    <None Remove="Pages\Public\DetailsActivitePage.xaml" />
+  </ItemGroup>
 
   <ItemGroup>
     <Content Include="Assets\SplashScreen.scale-200.png" />
@@ -38,7 +59,7 @@
     package has not yet been restored.
   -->
   <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
-    <ProjectCapability Include="Msix"/>
+    <ProjectCapability Include="Msix" />
   </ItemGroup>
 
   <!--
@@ -53,6 +74,101 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="*" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\CataloguePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Public\DetailsActivitePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Public\CataloguePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Statistiques\StatistiquesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Seances\DetailsSeancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Seances\ModifierSeancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Seances\NouvelleSeancePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Categories\CategoriesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Administrateurs\NouvelAdministrateurPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Adherents\DetailsAdherentPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Adherents\ModifierAdherentPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Adherents\NouveauAdherentPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Adherents\AdherentsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Activites\DetailsActivitePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Activites\ModifierActivitePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Activites\NouvelleActivitePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Activites\ActivitesPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Dialogs\ConnexionAdherentDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Dialogs\ConnexionAdministrateurDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 
   <!--

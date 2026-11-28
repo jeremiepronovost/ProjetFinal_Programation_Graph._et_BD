@@ -1,7 +1,132 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\crava\\source\\repos\\Projet final\\Projet final Progamation Graphique \u002B Base de donn\u00E9es\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\public\\cataloguepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\public\\cataloguepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\public\\cataloguepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\public\\cataloguepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\mainpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\mainpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\statistiques\\statistiquespage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\statistiques\\statistiquespage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\seances\\detailsseancepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\seances\\detailsseancepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\seances\\modifierseancepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\seances\\modifierseancepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\seances\\nouvelleseancepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\seances\\nouvelleseancepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\categories\\categoriespage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\categories\\categoriespage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\administrateurs\\nouveladministrateurpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\administrateurs\\nouveladministrateurpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\adherents\\detailsadherentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\adherents\\detailsadherentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\adherents\\modifieradherentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\adherents\\modifieradherentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\adherents\\nouveauadherentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\adherents\\nouveauadherentpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\adherents\\adherentspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\adherents\\adherentspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\activites\\detailsactivitepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\activites\\detailsactivitepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\activites\\modifieractivitepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\activites\\modifieractivitepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\activites\\nouvelleactivitepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\activites\\nouvelleactivitepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\administration\\activites\\activitespage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\administration\\activites\\activitespage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\dialogs\\connexionadherentdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\dialogs\\connexionadherentdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\dialogs\\connexionadministrateurdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\dialogs\\connexionadministrateurdialog.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\projet final.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\projet final.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\public\\detailsactivitepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\public\\detailsactivitepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\singletons\\gestionsession.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\singletons\\gestionsession.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\singletons\\gestionbd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\singletons\\gestionbd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\inscription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\inscription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\seance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\seance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\categorie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\categorie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\activite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\activite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\adherent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\adherent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\utilisateur\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\administrateur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\administrateur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +134,414 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CataloguePage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Public\\CataloguePage.xaml.cs",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Public\\CataloguePage.xaml.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Public\\CataloguePage.xaml.cs",
+              "RelativeToolTip": "Projet final\\Pages\\Public\\CataloguePage.xaml.cs",
+              "ViewState": "AgIAAPwAAAAAAAAAAAAkwAYBAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T17:18:59.032Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\MainPage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\MainPage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\MainPage.xaml",
+              "RelativeToolTip": "Projet final\\MainPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T17:11:59.566Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Projet final\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\MainWindow.xaml",
+              "RelativeToolTip": "Projet final\\MainWindow.xaml",
+              "ViewState": "AgIAAN4AAAAAAAAAAAAqwPUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T17:01:04.064Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "StatistiquesPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Statistiques\\StatistiquesPage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Statistiques\\StatistiquesPage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Statistiques\\StatistiquesPage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Statistiques\\StatistiquesPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:46:58.031Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DetailsSeancePage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Seances\\DetailsSeancePage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Seances\\DetailsSeancePage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Seances\\DetailsSeancePage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Seances\\DetailsSeancePage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:46:16.826Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ModifierSeancePage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Seances\\ModifierSeancePage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Seances\\ModifierSeancePage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Seances\\ModifierSeancePage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Seances\\ModifierSeancePage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:46:02.47Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "NouvelleSeancePage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Seances\\NouvelleSeancePage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Seances\\NouvelleSeancePage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Seances\\NouvelleSeancePage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Seances\\NouvelleSeancePage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:45:50.123Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CataloguePage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Public\\CataloguePage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Public\\CataloguePage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Public\\CataloguePage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Public\\CataloguePage.xaml",
+              "ViewState": "AgIAAIMAAAAAAAAAAAAawJYAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:04:13.004Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Projet final\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\MainWindow.xaml.cs",
+              "RelativeToolTip": "Projet final\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAuwHsAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T17:11:37.715Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CategoriesPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Categories\\CategoriesPage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Categories\\CategoriesPage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Categories\\CategoriesPage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Categories\\CategoriesPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:44:59.826Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "NouvelAdministrateurPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Administrateurs\\NouvelAdministrateurPage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Administrateurs\\NouvelAdministrateurPage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Administrateurs\\NouvelAdministrateurPage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Administrateurs\\NouvelAdministrateurPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:44:41.062Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "DetailsAdherentPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Adherents\\DetailsAdherentPage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Adherents\\DetailsAdherentPage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Adherents\\DetailsAdherentPage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Adherents\\DetailsAdherentPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:43:56.539Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ModifierAdherentPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Adherents\\ModifierAdherentPage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Adherents\\ModifierAdherentPage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Adherents\\ModifierAdherentPage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Adherents\\ModifierAdherentPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:43:33.486Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "NouveauAdherentPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Adherents\\NouveauAdherentPage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Adherents\\NouveauAdherentPage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Adherents\\NouveauAdherentPage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Adherents\\NouveauAdherentPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:43:19.947Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AdherentsPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Adherents\\AdherentsPage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Adherents\\AdherentsPage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Adherents\\AdherentsPage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Adherents\\AdherentsPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:43:04.147Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "DetailsActivitePage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Activites\\DetailsActivitePage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Activites\\DetailsActivitePage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Activites\\DetailsActivitePage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Activites\\DetailsActivitePage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:42:25.811Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ModifierActivitePage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Activites\\ModifierActivitePage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Activites\\ModifierActivitePage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Activites\\ModifierActivitePage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Activites\\ModifierActivitePage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:42:11.293Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "NouvelleActivitePage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Activites\\NouvelleActivitePage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Activites\\NouvelleActivitePage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Activites\\NouvelleActivitePage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Activites\\NouvelleActivitePage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:41:57.3Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ActivitesPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Activites\\ActivitesPage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Administration\\Activites\\ActivitesPage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Administration\\Activites\\ActivitesPage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Administration\\Activites\\ActivitesPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:41:29.667Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ConnexionAdherentDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Dialogs\\ConnexionAdherentDialog.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Dialogs\\ConnexionAdherentDialog.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Dialogs\\ConnexionAdherentDialog.xaml",
+              "RelativeToolTip": "Projet final\\Dialogs\\ConnexionAdherentDialog.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:40:44.614Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ConnexionAdministrateurDialog.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Dialogs\\ConnexionAdministrateurDialog.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Dialogs\\ConnexionAdministrateurDialog.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Dialogs\\ConnexionAdministrateurDialog.xaml",
+              "RelativeToolTip": "Projet final\\Dialogs\\ConnexionAdministrateurDialog.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:40:31.808Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Projet final",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Projet final.csproj",
+              "RelativeDocumentMoniker": "Projet final\\Projet final.csproj",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Projet final.csproj",
+              "RelativeToolTip": "Projet final\\Projet final.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-28T16:39:44.917Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DetailsActivitePage.xaml",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Public\\DetailsActivitePage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Public\\DetailsActivitePage.xaml",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Public\\DetailsActivitePage.xaml",
+              "RelativeToolTip": "Projet final\\Pages\\Public\\DetailsActivitePage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-28T16:04:34.209Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "GestionSession.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Singletons\\GestionSession.cs",
+              "RelativeDocumentMoniker": "Projet final\\Singletons\\GestionSession.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Singletons\\GestionSession.cs",
+              "RelativeToolTip": "Projet final\\Singletons\\GestionSession.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T15:54:07.987Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "GestionBD.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Singletons\\GestionBD.cs",
+              "RelativeDocumentMoniker": "Projet final\\Singletons\\GestionBD.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Singletons\\GestionBD.cs",
+              "RelativeToolTip": "Projet final\\Singletons\\GestionBD.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T15:53:33.419Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Inscription.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Inscription.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Inscription.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Inscription.cs",
+              "RelativeToolTip": "Projet final\\Models\\Inscription.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T15:52:50.94Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Seance.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Seance.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Seance.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Seance.cs",
+              "RelativeToolTip": "Projet final\\Models\\Seance.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T15:52:34.368Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Categorie.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Categorie.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Categorie.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Categorie.cs",
+              "RelativeToolTip": "Projet final\\Models\\Categorie.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T15:51:44.869Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Activite.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Activite.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Activite.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Activite.cs",
+              "RelativeToolTip": "Projet final\\Models\\Activite.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T15:50:48.614Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Administrateur.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Administrateur.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Administrateur.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Administrateur.cs",
+              "RelativeToolTip": "Projet final\\Models\\Administrateur.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T15:48:32.699Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Adherent.cs",
+              "DocumentMoniker": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Adherent.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Adherent.cs",
+              "ToolTip": "C:\\Users\\Utilisateur\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Adherent.cs",
+              "RelativeToolTip": "Projet final\\Models\\Adherent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T15:43:55.627Z",
+              "EditorCaption": ""
             }
           ]
         }

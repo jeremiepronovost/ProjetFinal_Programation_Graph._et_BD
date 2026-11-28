@@ -5,6 +5,54 @@
     <None Update="App.xaml">
       <SubType>Designer</SubType>
     </None>
+    <Page Update="Pages\Administration\Statistiques\StatistiquesPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Seances\DetailsSeancePage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Seances\ModifierSeancePage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Seances\NouvelleSeancePage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Categories\CategoriesPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Administrateurs\NouvelAdministrateurPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Adherents\DetailsAdherentPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Adherents\ModifierAdherentPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Adherents\NouveauAdherentPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Adherents\AdherentsPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Activites\DetailsActivitePage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Activites\ModifierActivitePage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Activites\NouvelleActivitePage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Administration\Activites\ActivitesPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Dialogs\ConnexionAdherentDialog.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Dialogs\ConnexionAdministrateurDialog.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <None Update="MainPage.xaml">
       <SubType>Designer</SubType>
     </None>
@@ -14,5 +62,11 @@
     <None Update="Package.appxmanifest">
       <SubType>Designer</SubType>
     </None>
+    <Page Update="Pages\Public\DetailsActivitePage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Public\CataloguePage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
 </Project>
