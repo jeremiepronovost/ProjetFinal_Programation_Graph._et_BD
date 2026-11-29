@@ -236,12 +236,20 @@
 
 
                                     <!-- Prix de vente -->
-
-                                    <TextBlock
+                                    <StackPanel Orientation="Horizontal"
+>                                       <TextBlock
                                         Text="{x:Bind PrixVente}"
                                         FontSize="18"
                                         FontWeight="SemiBold"
                                         Foreground="#17211D"/>
+                                        <TextBlock
+                                        Text=" $"
+                                        FontSize="18"
+                                        FontWeight="SemiBold"
+                                        Foreground="#17211D"/>
+
+
+                                    </StackPanel>     
 
 
                                     <!-- Accès aux séances -->
@@ -249,7 +257,7 @@
                                     <Button
                                         x:Name="btnVoirSeances"
                                         Content="Voir les séances"
-                                        Tag="{x:Bind}"
+                                        Tag="{x:Bind IdActivite}"
                                         Background="#166534"
                                         Foreground="White"
                                         BorderThickness="0"
