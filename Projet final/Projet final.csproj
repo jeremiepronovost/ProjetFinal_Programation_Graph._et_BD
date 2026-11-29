@@ -74,6 +74,7 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="*" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\CataloguePage.xaml">

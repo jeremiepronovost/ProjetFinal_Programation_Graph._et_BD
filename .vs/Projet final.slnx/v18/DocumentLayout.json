@@ -1,7 +1,48 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\crava\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\public\\cataloguepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\public\\cataloguepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\crava\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\pages\\public\\cataloguepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\pages\\public\\cataloguepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\obj\\x64\\Debug\\net10.0-windows10.0.26100.0\\win-x64\\Pages\\Public\\CataloguePage.g.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Projet final\\obj\\x64\\Debug\\net10.0-windows10.0.26100.0\\win-x64\\Pages\\Public\\CataloguePage.g.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\crava\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\singletons\\gestionbd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\singletons\\gestionbd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\crava\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\activite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\activite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\crava\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\categorie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\categorie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\crava\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\seance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\seance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\crava\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\adherent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\adherent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\crava\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\inscription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\inscription.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|c:\\users\\crava\\source\\repos\\projetfinal_programation_graph._et_bd\\projet final\\models\\administrateur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8425EC46-4F92-7661-0158-1437834F4830}|Projet final\\Projet final.csproj|solutionrelative:projet final\\models\\administrateur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +50,151 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CataloguePage.g.cs",
+              "DocumentMoniker": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\obj\\x64\\Debug\\net10.0-windows10.0.26100.0\\win-x64\\Pages\\Public\\CataloguePage.g.cs",
+              "RelativeDocumentMoniker": "Projet final\\obj\\x64\\Debug\\net10.0-windows10.0.26100.0\\win-x64\\Pages\\Public\\CataloguePage.g.cs",
+              "ToolTip": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\obj\\x64\\Debug\\net10.0-windows10.0.26100.0\\win-x64\\Pages\\Public\\CataloguePage.g.cs",
+              "RelativeToolTip": "Projet final\\obj\\x64\\Debug\\net10.0-windows10.0.26100.0\\win-x64\\Pages\\Public\\CataloguePage.g.cs",
+              "ViewState": "AgIAABkBAAAAAAAAAAAqwCEBAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T22:57:28.034Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CataloguePage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Public\\CataloguePage.xaml.cs",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Public\\CataloguePage.xaml.cs",
+              "ToolTip": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Public\\CataloguePage.xaml.cs",
+              "RelativeToolTip": "Projet final\\Pages\\Public\\CataloguePage.xaml.cs",
+              "ViewState": "AgIAAKsAAAAAAAAAAAAqwLsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T22:07:34.076Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CataloguePage.xaml",
+              "DocumentMoniker": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Public\\CataloguePage.xaml",
+              "RelativeDocumentMoniker": "Projet final\\Pages\\Public\\CataloguePage.xaml",
+              "ToolTip": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Pages\\Public\\CataloguePage.xaml*",
+              "RelativeToolTip": "Projet final\\Pages\\Public\\CataloguePage.xaml*",
+              "ViewState": "AgIAAOcAAAAAAAAAAAAqwAIBAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-29T22:00:51.779Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GestionBD.cs",
+              "DocumentMoniker": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Singletons\\GestionBD.cs",
+              "RelativeDocumentMoniker": "Projet final\\Singletons\\GestionBD.cs",
+              "ToolTip": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Singletons\\GestionBD.cs",
+              "RelativeToolTip": "Projet final\\Singletons\\GestionBD.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAAwCkAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T21:18:14.768Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Seance.cs",
+              "DocumentMoniker": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Seance.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Seance.cs",
+              "ToolTip": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Seance.cs",
+              "RelativeToolTip": "Projet final\\Models\\Seance.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAABUAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T21:15:14.711Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Inscription.cs",
+              "DocumentMoniker": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Inscription.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Inscription.cs",
+              "ToolTip": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Inscription.cs",
+              "RelativeToolTip": "Projet final\\Models\\Inscription.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T21:12:51.5Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Categorie.cs",
+              "DocumentMoniker": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Categorie.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Categorie.cs",
+              "ToolTip": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Categorie.cs",
+              "RelativeToolTip": "Projet final\\Models\\Categorie.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T21:12:10.874Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Administrateur.cs",
+              "DocumentMoniker": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Administrateur.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Administrateur.cs",
+              "ToolTip": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Administrateur.cs",
+              "RelativeToolTip": "Projet final\\Models\\Administrateur.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T21:11:04.743Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Adherent.cs",
+              "DocumentMoniker": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Adherent.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Adherent.cs",
+              "ToolTip": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Adherent.cs",
+              "RelativeToolTip": "Projet final\\Models\\Adherent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T21:09:28.995Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Activite.cs",
+              "DocumentMoniker": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Activite.cs",
+              "RelativeDocumentMoniker": "Projet final\\Models\\Activite.cs",
+              "ToolTip": "C:\\Users\\crava\\source\\repos\\ProjetFinal_Programation_Graph._et_BD\\Projet final\\Models\\Activite.cs",
+              "RelativeToolTip": "Projet final\\Models\\Activite.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T22:39:10.055Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             }
           ]
         }

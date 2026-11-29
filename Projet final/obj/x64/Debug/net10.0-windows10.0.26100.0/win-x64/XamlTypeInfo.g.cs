@@ -226,7 +226,7 @@ namespace Projet_final.Projet_final_XamlTypeInfo
         
         private void InitTypeTables()
         {
-            _typeNameTable = new string[64];
+            _typeNameTable = new string[57];
             _typeNameTable[0] = "Microsoft.UI.Xaml.Controls.XamlControlsResources";
             _typeNameTable[1] = "Microsoft.UI.Xaml.ResourceDictionary";
             _typeNameTable[2] = "Object";
@@ -279,20 +279,13 @@ namespace Projet_final.Projet_final_XamlTypeInfo
             _typeNameTable[49] = "Projet_final.Pages.Administration.Seances.ModifierSeancePage";
             _typeNameTable[50] = "Projet_final.Pages.Administration.Seances.NouvelleSeancePage";
             _typeNameTable[51] = "Projet_final.Pages.Administration.Statistiques.StatistiquesPage";
-            _typeNameTable[52] = "Microsoft.UI.Xaml.Controls.RatingControl";
-            _typeNameTable[53] = "Int32";
-            _typeNameTable[54] = "Microsoft.UI.Xaml.Controls.RatingItemInfo";
-            _typeNameTable[55] = "Projet_final.Pages.Public.CataloguePage";
-            _typeNameTable[56] = "System.Collections.ObjectModel.ObservableCollection`1<Projet_final.Pages.Public.CarteActivite>";
-            _typeNameTable[57] = "System.Collections.ObjectModel.Collection`1<Projet_final.Pages.Public.CarteActivite>";
-            _typeNameTable[58] = "Projet_final.Pages.Public.CarteActivite";
-            _typeNameTable[59] = "System.Decimal";
-            _typeNameTable[60] = "Microsoft.UI.Xaml.Controls.Symbol";
-            _typeNameTable[61] = "Projet_final.Pages.Public.DetailsActivitePage";
-            _typeNameTable[62] = "Microsoft.UI.Xaml.Controls.TreeViewNode";
-            _typeNameTable[63] = "System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>";
+            _typeNameTable[52] = "Projet_final.Pages.Public.CataloguePage";
+            _typeNameTable[53] = "Projet_final.Pages.Public.DetailsActivitePage";
+            _typeNameTable[54] = "Microsoft.UI.Xaml.Controls.TreeViewNode";
+            _typeNameTable[55] = "System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>";
+            _typeNameTable[56] = "Int32";
 
-            _typeTable = new global::System.Type[64];
+            _typeTable = new global::System.Type[57];
             _typeTable[0] = typeof(global::Microsoft.UI.Xaml.Controls.XamlControlsResources);
             _typeTable[1] = typeof(global::Microsoft.UI.Xaml.ResourceDictionary);
             _typeTable[2] = typeof(global::System.Object);
@@ -345,18 +338,11 @@ namespace Projet_final.Projet_final_XamlTypeInfo
             _typeTable[49] = typeof(global::Projet_final.Pages.Administration.Seances.ModifierSeancePage);
             _typeTable[50] = typeof(global::Projet_final.Pages.Administration.Seances.NouvelleSeancePage);
             _typeTable[51] = typeof(global::Projet_final.Pages.Administration.Statistiques.StatistiquesPage);
-            _typeTable[52] = typeof(global::Microsoft.UI.Xaml.Controls.RatingControl);
-            _typeTable[53] = typeof(global::System.Int32);
-            _typeTable[54] = typeof(global::Microsoft.UI.Xaml.Controls.RatingItemInfo);
-            _typeTable[55] = typeof(global::Projet_final.Pages.Public.CataloguePage);
-            _typeTable[56] = typeof(global::System.Collections.ObjectModel.ObservableCollection<global::Projet_final.Pages.Public.CarteActivite>);
-            _typeTable[57] = typeof(global::System.Collections.ObjectModel.Collection<global::Projet_final.Pages.Public.CarteActivite>);
-            _typeTable[58] = typeof(global::Projet_final.Pages.Public.CarteActivite);
-            _typeTable[59] = typeof(global::System.Decimal);
-            _typeTable[60] = typeof(global::Microsoft.UI.Xaml.Controls.Symbol);
-            _typeTable[61] = typeof(global::Projet_final.Pages.Public.DetailsActivitePage);
-            _typeTable[62] = typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode);
-            _typeTable[63] = typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>);
+            _typeTable[52] = typeof(global::Projet_final.Pages.Public.CataloguePage);
+            _typeTable[53] = typeof(global::Projet_final.Pages.Public.DetailsActivitePage);
+            _typeTable[54] = typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode);
+            _typeTable[55] = typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>);
+            _typeTable[56] = typeof(global::System.Int32);
         }
 
         private int LookupTypeIndexByName(string typeName)
@@ -415,13 +401,9 @@ namespace Projet_final.Projet_final_XamlTypeInfo
         private object Activate_49_ModifierSeancePage() { return new global::Projet_final.Pages.Administration.Seances.ModifierSeancePage(); }
         private object Activate_50_NouvelleSeancePage() { return new global::Projet_final.Pages.Administration.Seances.NouvelleSeancePage(); }
         private object Activate_51_StatistiquesPage() { return new global::Projet_final.Pages.Administration.Statistiques.StatistiquesPage(); }
-        private object Activate_52_RatingControl() { return new global::Microsoft.UI.Xaml.Controls.RatingControl(); }
-        private object Activate_54_RatingItemInfo() { return new global::Microsoft.UI.Xaml.Controls.RatingItemInfo(); }
-        private object Activate_55_CataloguePage() { return new global::Projet_final.Pages.Public.CataloguePage(); }
-        private object Activate_56_ObservableCollection() { return new global::System.Collections.ObjectModel.ObservableCollection<global::Projet_final.Pages.Public.CarteActivite>(); }
-        private object Activate_57_Collection() { return new global::System.Collections.ObjectModel.Collection<global::Projet_final.Pages.Public.CarteActivite>(); }
-        private object Activate_61_DetailsActivitePage() { return new global::Projet_final.Pages.Public.DetailsActivitePage(); }
-        private object Activate_62_TreeViewNode() { return new global::Microsoft.UI.Xaml.Controls.TreeViewNode(); }
+        private object Activate_52_CataloguePage() { return new global::Projet_final.Pages.Public.CataloguePage(); }
+        private object Activate_53_DetailsActivitePage() { return new global::Projet_final.Pages.Public.DetailsActivitePage(); }
+        private object Activate_54_TreeViewNode() { return new global::Microsoft.UI.Xaml.Controls.TreeViewNode(); }
         private void StaticInitializer_0_XamlControlsResources() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.XamlControlsResources).TypeHandle);
         private void StaticInitializer_4_ConnexionAdherentDialog() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Projet_final.Dialogs.ConnexionAdherentDialog).TypeHandle);
         private void StaticInitializer_7_ConnexionAdministrateurDialog() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Projet_final.Dialogs.ConnexionAdministrateurDialog).TypeHandle);
@@ -456,16 +438,10 @@ namespace Projet_final.Projet_final_XamlTypeInfo
         private void StaticInitializer_49_ModifierSeancePage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Projet_final.Pages.Administration.Seances.ModifierSeancePage).TypeHandle);
         private void StaticInitializer_50_NouvelleSeancePage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Projet_final.Pages.Administration.Seances.NouvelleSeancePage).TypeHandle);
         private void StaticInitializer_51_StatistiquesPage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Projet_final.Pages.Administration.Statistiques.StatistiquesPage).TypeHandle);
-        private void StaticInitializer_52_RatingControl() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.RatingControl).TypeHandle);
-        private void StaticInitializer_54_RatingItemInfo() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.RatingItemInfo).TypeHandle);
-        private void StaticInitializer_55_CataloguePage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Projet_final.Pages.Public.CataloguePage).TypeHandle);
-        private void StaticInitializer_56_ObservableCollection() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::System.Collections.ObjectModel.ObservableCollection<global::Projet_final.Pages.Public.CarteActivite>).TypeHandle);
-        private void StaticInitializer_57_Collection() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::System.Collections.ObjectModel.Collection<global::Projet_final.Pages.Public.CarteActivite>).TypeHandle);
-        private void StaticInitializer_58_CarteActivite() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Projet_final.Pages.Public.CarteActivite).TypeHandle);
-        private void StaticInitializer_59_Decimal() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::System.Decimal).TypeHandle);
-        private void StaticInitializer_61_DetailsActivitePage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Projet_final.Pages.Public.DetailsActivitePage).TypeHandle);
-        private void StaticInitializer_62_TreeViewNode() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode).TypeHandle);
-        private void StaticInitializer_63_IList() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>).TypeHandle);
+        private void StaticInitializer_52_CataloguePage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Projet_final.Pages.Public.CataloguePage).TypeHandle);
+        private void StaticInitializer_53_DetailsActivitePage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Projet_final.Pages.Public.DetailsActivitePage).TypeHandle);
+        private void StaticInitializer_54_TreeViewNode() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode).TypeHandle);
+        private void StaticInitializer_55_IList() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>).TypeHandle);
         private void MapAdd_0_XamlControlsResources(object instance, object key, object item)
         {
             var collection = (global::System.Collections.Generic.IDictionary<global::System.Object, global::System.Object>)instance;
@@ -479,19 +455,7 @@ namespace Projet_final.Projet_final_XamlTypeInfo
             var newItem = (global::System.Object)item;
             collection.Add(newItem);
         }
-        private void VectorAdd_56_ObservableCollection(object instance, object item)
-        {
-            var collection = (global::System.Collections.Generic.ICollection<global::Projet_final.Pages.Public.CarteActivite>)instance;
-            var newItem = (global::Projet_final.Pages.Public.CarteActivite)item;
-            collection.Add(newItem);
-        }
-        private void VectorAdd_57_Collection(object instance, object item)
-        {
-            var collection = (global::System.Collections.Generic.ICollection<global::Projet_final.Pages.Public.CarteActivite>)instance;
-            var newItem = (global::Projet_final.Pages.Public.CarteActivite)item;
-            collection.Add(newItem);
-        }
-        private void VectorAdd_63_IList(object instance, object item)
+        private void VectorAdd_55_IList(object instance, object item)
         {
             var collection = (global::System.Collections.Generic.ICollection<global::Microsoft.UI.Xaml.Controls.TreeViewNode>)instance;
             var newItem = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)item;
@@ -895,95 +859,26 @@ namespace Projet_final.Projet_final_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 52:   //  Microsoft.UI.Xaml.Controls.RatingControl
-                userType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Control"));
-                userType.Activator = Activate_52_RatingControl;
-                userType.StaticInitializer = StaticInitializer_52_RatingControl;
-                userType.AddMemberName("Value");
-                userType.AddMemberName("MaxRating");
-                userType.AddMemberName("IsReadOnly");
-                userType.AddMemberName("IsClearEnabled");
-                userType.AddMemberName("Caption");
-                userType.AddMemberName("InitialSetValue");
-                userType.AddMemberName("ItemInfo");
-                userType.AddMemberName("PlaceholderValue");
-                xamlType = userType;
-                break;
-
-            case 53:   //  Int32
-                xamlType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlSystemBaseType(typeName, type);
-                break;
-
-            case 54:   //  Microsoft.UI.Xaml.Controls.RatingItemInfo
-                userType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.DependencyObject"));
-                userType.StaticInitializer = StaticInitializer_54_RatingItemInfo;
-                userType.SetIsReturnTypeStub();
-                xamlType = userType;
-                break;
-
-            case 55:   //  Projet_final.Pages.Public.CataloguePage
+            case 52:   //  Projet_final.Pages.Public.CataloguePage
                 userType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_55_CataloguePage;
-                userType.StaticInitializer = StaticInitializer_55_CataloguePage;
-                userType.AddMemberName("ActivitesAffichees");
+                userType.Activator = Activate_52_CataloguePage;
+                userType.StaticInitializer = StaticInitializer_52_CataloguePage;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 56:   //  System.Collections.ObjectModel.ObservableCollection`1<Projet_final.Pages.Public.CarteActivite>
-                userType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("System.Collections.ObjectModel.Collection`1<Projet_final.Pages.Public.CarteActivite>"));
-                userType.StaticInitializer = StaticInitializer_56_ObservableCollection;
-                userType.CollectionAdd = VectorAdd_56_ObservableCollection;
-                userType.SetIsReturnTypeStub();
-                xamlType = userType;
-                break;
-
-            case 57:   //  System.Collections.ObjectModel.Collection`1<Projet_final.Pages.Public.CarteActivite>
-                userType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Object"));
-                userType.Activator = Activate_57_Collection;
-                userType.StaticInitializer = StaticInitializer_57_Collection;
-                userType.CollectionAdd = VectorAdd_57_Collection;
-                xamlType = userType;
-                break;
-
-            case 58:   //  Projet_final.Pages.Public.CarteActivite
-                userType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Object"));
-                userType.StaticInitializer = StaticInitializer_58_CarteActivite;
-                userType.AddMemberName("IdActivite");
-                userType.AddMemberName("Nom");
-                userType.AddMemberName("NomCategorie");
-                userType.AddMemberName("PrixVente");
-                userType.AddMemberName("MoyenneNotes");
-                userType.AddMemberName("Icone");
-                userType.AddMemberName("PrixAffiche");
-                userType.AddMemberName("NoteAffichee");
-                userType.SetIsLocalType();
-                xamlType = userType;
-                break;
-
-            case 59:   //  System.Decimal
-                userType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("System.ValueType"));
-                userType.StaticInitializer = StaticInitializer_59_Decimal;
-                userType.SetIsReturnTypeStub();
-                xamlType = userType;
-                break;
-
-            case 60:   //  Microsoft.UI.Xaml.Controls.Symbol
-                xamlType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlSystemBaseType(typeName, type);
-                break;
-
-            case 61:   //  Projet_final.Pages.Public.DetailsActivitePage
+            case 53:   //  Projet_final.Pages.Public.DetailsActivitePage
                 userType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_61_DetailsActivitePage;
-                userType.StaticInitializer = StaticInitializer_61_DetailsActivitePage;
+                userType.Activator = Activate_53_DetailsActivitePage;
+                userType.StaticInitializer = StaticInitializer_53_DetailsActivitePage;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 62:   //  Microsoft.UI.Xaml.Controls.TreeViewNode
+            case 54:   //  Microsoft.UI.Xaml.Controls.TreeViewNode
                 userType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.DependencyObject"));
-                userType.Activator = Activate_62_TreeViewNode;
-                userType.StaticInitializer = StaticInitializer_62_TreeViewNode;
+                userType.Activator = Activate_54_TreeViewNode;
+                userType.StaticInitializer = StaticInitializer_54_TreeViewNode;
                 userType.AddMemberName("Children");
                 userType.AddMemberName("Content");
                 userType.AddMemberName("Depth");
@@ -995,12 +890,16 @@ namespace Projet_final.Projet_final_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 63:   //  System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>
+            case 55:   //  System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>
                 userType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType(this, typeName, type, null);
-                userType.StaticInitializer = StaticInitializer_63_IList;
-                userType.CollectionAdd = VectorAdd_63_IList;
+                userType.StaticInitializer = StaticInitializer_55_IList;
+                userType.CollectionAdd = VectorAdd_55_IList;
                 userType.SetIsReturnTypeStub();
                 xamlType = userType;
+                break;
+
+            case 56:   //  Int32
+                xamlType = new global::Projet_final.Projet_final_XamlTypeInfo.XamlSystemBaseType(typeName, type);
                 break;
             }
             return xamlType;
@@ -1506,207 +1405,52 @@ namespace Projet_final.Projet_final_XamlTypeInfo
             var that = (global::Microsoft.UI.Xaml.Controls.NavigationViewItem)instance;
             that.MenuItemsSource = (global::System.Object)Value;
         }
-        private object get_48_RatingControl_Value(object instance)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            return that.Value;
-        }
-        private void set_48_RatingControl_Value(object instance, object Value)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            that.Value = (global::System.Double)Value;
-        }
-        private object get_49_RatingControl_MaxRating(object instance)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            return that.MaxRating;
-        }
-        private void set_49_RatingControl_MaxRating(object instance, object Value)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            that.MaxRating = (global::System.Int32)Value;
-        }
-        private object get_50_RatingControl_IsReadOnly(object instance)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            return that.IsReadOnly;
-        }
-        private void set_50_RatingControl_IsReadOnly(object instance, object Value)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            that.IsReadOnly = (global::System.Boolean)Value;
-        }
-        private object get_51_RatingControl_IsClearEnabled(object instance)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            return that.IsClearEnabled;
-        }
-        private void set_51_RatingControl_IsClearEnabled(object instance, object Value)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            that.IsClearEnabled = (global::System.Boolean)Value;
-        }
-        private object get_52_RatingControl_Caption(object instance)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            return that.Caption;
-        }
-        private void set_52_RatingControl_Caption(object instance, object Value)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            that.Caption = (global::System.String)Value;
-        }
-        private object get_53_RatingControl_InitialSetValue(object instance)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            return that.InitialSetValue;
-        }
-        private void set_53_RatingControl_InitialSetValue(object instance, object Value)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            that.InitialSetValue = (global::System.Int32)Value;
-        }
-        private object get_54_RatingControl_ItemInfo(object instance)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            return that.ItemInfo;
-        }
-        private void set_54_RatingControl_ItemInfo(object instance, object Value)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            that.ItemInfo = (global::Microsoft.UI.Xaml.Controls.RatingItemInfo)Value;
-        }
-        private object get_55_RatingControl_PlaceholderValue(object instance)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            return that.PlaceholderValue;
-        }
-        private void set_55_RatingControl_PlaceholderValue(object instance, object Value)
-        {
-            var that = (global::Microsoft.UI.Xaml.Controls.RatingControl)instance;
-            that.PlaceholderValue = (global::System.Double)Value;
-        }
-        private object get_56_CataloguePage_ActivitesAffichees(object instance)
-        {
-            var that = (global::Projet_final.Pages.Public.CataloguePage)instance;
-            return that.ActivitesAffichees;
-        }
-        private object get_57_CarteActivite_IdActivite(object instance)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            return that.IdActivite;
-        }
-        private void set_57_CarteActivite_IdActivite(object instance, object Value)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            that.IdActivite = (global::System.Int32)Value;
-        }
-        private object get_58_CarteActivite_Nom(object instance)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            return that.Nom;
-        }
-        private void set_58_CarteActivite_Nom(object instance, object Value)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            that.Nom = (global::System.String)Value;
-        }
-        private object get_59_CarteActivite_NomCategorie(object instance)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            return that.NomCategorie;
-        }
-        private void set_59_CarteActivite_NomCategorie(object instance, object Value)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            that.NomCategorie = (global::System.String)Value;
-        }
-        private object get_60_CarteActivite_PrixVente(object instance)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            return that.PrixVente;
-        }
-        private void set_60_CarteActivite_PrixVente(object instance, object Value)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            that.PrixVente = (global::System.Decimal)Value;
-        }
-        private object get_61_CarteActivite_MoyenneNotes(object instance)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            return that.MoyenneNotes;
-        }
-        private void set_61_CarteActivite_MoyenneNotes(object instance, object Value)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            that.MoyenneNotes = (global::System.Double)Value;
-        }
-        private object get_62_CarteActivite_Icone(object instance)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            return that.Icone;
-        }
-        private void set_62_CarteActivite_Icone(object instance, object Value)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            that.Icone = (global::Microsoft.UI.Xaml.Controls.Symbol)Value;
-        }
-        private object get_63_CarteActivite_PrixAffiche(object instance)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            return that.PrixAffiche;
-        }
-        private object get_64_CarteActivite_NoteAffichee(object instance)
-        {
-            var that = (global::Projet_final.Pages.Public.CarteActivite)instance;
-            return that.NoteAffichee;
-        }
-        private object get_65_TreeViewNode_Children(object instance)
+        private object get_48_TreeViewNode_Children(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Children;
         }
-        private object get_66_TreeViewNode_Content(object instance)
+        private object get_49_TreeViewNode_Content(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Content;
         }
-        private void set_66_TreeViewNode_Content(object instance, object Value)
+        private void set_49_TreeViewNode_Content(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.Content = (global::System.Object)Value;
         }
-        private object get_67_TreeViewNode_Depth(object instance)
+        private object get_50_TreeViewNode_Depth(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Depth;
         }
-        private object get_68_TreeViewNode_HasChildren(object instance)
+        private object get_51_TreeViewNode_HasChildren(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.HasChildren;
         }
-        private object get_69_TreeViewNode_HasUnrealizedChildren(object instance)
+        private object get_52_TreeViewNode_HasUnrealizedChildren(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.HasUnrealizedChildren;
         }
-        private void set_69_TreeViewNode_HasUnrealizedChildren(object instance, object Value)
+        private void set_52_TreeViewNode_HasUnrealizedChildren(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.HasUnrealizedChildren = (global::System.Boolean)Value;
         }
-        private object get_70_TreeViewNode_IsExpanded(object instance)
+        private object get_53_TreeViewNode_IsExpanded(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.IsExpanded;
         }
-        private void set_70_TreeViewNode_IsExpanded(object instance, object Value)
+        private void set_53_TreeViewNode_IsExpanded(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.IsExpanded = (global::System.Boolean)Value;
         }
-        private object get_71_TreeViewNode_Parent(object instance)
+        private object get_54_TreeViewNode_Parent(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Parent;
@@ -2055,160 +1799,50 @@ namespace Projet_final.Projet_final_XamlTypeInfo
                 xamlMember.Getter = get_47_NavigationViewItem_MenuItemsSource;
                 xamlMember.Setter = set_47_NavigationViewItem_MenuItemsSource;
                 break;
-            case "Microsoft.UI.Xaml.Controls.RatingControl.Value":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.RatingControl");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "Value", "Double");
-                xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_48_RatingControl_Value;
-                xamlMember.Setter = set_48_RatingControl_Value;
-                break;
-            case "Microsoft.UI.Xaml.Controls.RatingControl.MaxRating":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.RatingControl");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "MaxRating", "Int32");
-                xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_49_RatingControl_MaxRating;
-                xamlMember.Setter = set_49_RatingControl_MaxRating;
-                break;
-            case "Microsoft.UI.Xaml.Controls.RatingControl.IsReadOnly":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.RatingControl");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "IsReadOnly", "Boolean");
-                xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_50_RatingControl_IsReadOnly;
-                xamlMember.Setter = set_50_RatingControl_IsReadOnly;
-                break;
-            case "Microsoft.UI.Xaml.Controls.RatingControl.IsClearEnabled":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.RatingControl");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "IsClearEnabled", "Boolean");
-                xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_51_RatingControl_IsClearEnabled;
-                xamlMember.Setter = set_51_RatingControl_IsClearEnabled;
-                break;
-            case "Microsoft.UI.Xaml.Controls.RatingControl.Caption":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.RatingControl");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "Caption", "String");
-                xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_52_RatingControl_Caption;
-                xamlMember.Setter = set_52_RatingControl_Caption;
-                break;
-            case "Microsoft.UI.Xaml.Controls.RatingControl.InitialSetValue":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.RatingControl");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "InitialSetValue", "Int32");
-                xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_53_RatingControl_InitialSetValue;
-                xamlMember.Setter = set_53_RatingControl_InitialSetValue;
-                break;
-            case "Microsoft.UI.Xaml.Controls.RatingControl.ItemInfo":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.RatingControl");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "ItemInfo", "Microsoft.UI.Xaml.Controls.RatingItemInfo");
-                xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_54_RatingControl_ItemInfo;
-                xamlMember.Setter = set_54_RatingControl_ItemInfo;
-                break;
-            case "Microsoft.UI.Xaml.Controls.RatingControl.PlaceholderValue":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.RatingControl");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "PlaceholderValue", "Double");
-                xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_55_RatingControl_PlaceholderValue;
-                xamlMember.Setter = set_55_RatingControl_PlaceholderValue;
-                break;
-            case "Projet_final.Pages.Public.CataloguePage.ActivitesAffichees":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Projet_final.Pages.Public.CataloguePage");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "ActivitesAffichees", "System.Collections.ObjectModel.ObservableCollection`1<Projet_final.Pages.Public.CarteActivite>");
-                xamlMember.Getter = get_56_CataloguePage_ActivitesAffichees;
-                xamlMember.SetIsReadOnly();
-                break;
-            case "Projet_final.Pages.Public.CarteActivite.IdActivite":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Projet_final.Pages.Public.CarteActivite");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "IdActivite", "Int32");
-                xamlMember.Getter = get_57_CarteActivite_IdActivite;
-                xamlMember.Setter = set_57_CarteActivite_IdActivite;
-                break;
-            case "Projet_final.Pages.Public.CarteActivite.Nom":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Projet_final.Pages.Public.CarteActivite");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "Nom", "String");
-                xamlMember.Getter = get_58_CarteActivite_Nom;
-                xamlMember.Setter = set_58_CarteActivite_Nom;
-                break;
-            case "Projet_final.Pages.Public.CarteActivite.NomCategorie":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Projet_final.Pages.Public.CarteActivite");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "NomCategorie", "String");
-                xamlMember.Getter = get_59_CarteActivite_NomCategorie;
-                xamlMember.Setter = set_59_CarteActivite_NomCategorie;
-                break;
-            case "Projet_final.Pages.Public.CarteActivite.PrixVente":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Projet_final.Pages.Public.CarteActivite");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "PrixVente", "System.Decimal");
-                xamlMember.Getter = get_60_CarteActivite_PrixVente;
-                xamlMember.Setter = set_60_CarteActivite_PrixVente;
-                break;
-            case "Projet_final.Pages.Public.CarteActivite.MoyenneNotes":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Projet_final.Pages.Public.CarteActivite");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "MoyenneNotes", "Double");
-                xamlMember.Getter = get_61_CarteActivite_MoyenneNotes;
-                xamlMember.Setter = set_61_CarteActivite_MoyenneNotes;
-                break;
-            case "Projet_final.Pages.Public.CarteActivite.Icone":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Projet_final.Pages.Public.CarteActivite");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "Icone", "Microsoft.UI.Xaml.Controls.Symbol");
-                xamlMember.Getter = get_62_CarteActivite_Icone;
-                xamlMember.Setter = set_62_CarteActivite_Icone;
-                break;
-            case "Projet_final.Pages.Public.CarteActivite.PrixAffiche":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Projet_final.Pages.Public.CarteActivite");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "PrixAffiche", "String");
-                xamlMember.Getter = get_63_CarteActivite_PrixAffiche;
-                xamlMember.SetIsReadOnly();
-                break;
-            case "Projet_final.Pages.Public.CarteActivite.NoteAffichee":
-                userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Projet_final.Pages.Public.CarteActivite");
-                xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "NoteAffichee", "String");
-                xamlMember.Getter = get_64_CarteActivite_NoteAffichee;
-                xamlMember.SetIsReadOnly();
-                break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Children":
                 userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "Children", "System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>");
-                xamlMember.Getter = get_65_TreeViewNode_Children;
+                xamlMember.Getter = get_48_TreeViewNode_Children;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Content":
                 userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "Content", "Object");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_66_TreeViewNode_Content;
-                xamlMember.Setter = set_66_TreeViewNode_Content;
+                xamlMember.Getter = get_49_TreeViewNode_Content;
+                xamlMember.Setter = set_49_TreeViewNode_Content;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Depth":
                 userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "Depth", "Int32");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_67_TreeViewNode_Depth;
+                xamlMember.Getter = get_50_TreeViewNode_Depth;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.HasChildren":
                 userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "HasChildren", "Boolean");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_68_TreeViewNode_HasChildren;
+                xamlMember.Getter = get_51_TreeViewNode_HasChildren;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.HasUnrealizedChildren":
                 userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "HasUnrealizedChildren", "Boolean");
-                xamlMember.Getter = get_69_TreeViewNode_HasUnrealizedChildren;
-                xamlMember.Setter = set_69_TreeViewNode_HasUnrealizedChildren;
+                xamlMember.Getter = get_52_TreeViewNode_HasUnrealizedChildren;
+                xamlMember.Setter = set_52_TreeViewNode_HasUnrealizedChildren;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.IsExpanded":
                 userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "IsExpanded", "Boolean");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_70_TreeViewNode_IsExpanded;
-                xamlMember.Setter = set_70_TreeViewNode_IsExpanded;
+                xamlMember.Getter = get_53_TreeViewNode_IsExpanded;
+                xamlMember.Setter = set_53_TreeViewNode_IsExpanded;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Parent":
                 userType = (global::Projet_final.Projet_final_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::Projet_final.Projet_final_XamlTypeInfo.XamlMember(this, "Parent", "Microsoft.UI.Xaml.Controls.TreeViewNode");
-                xamlMember.Getter = get_71_TreeViewNode_Parent;
+                xamlMember.Getter = get_54_TreeViewNode_Parent;
                 xamlMember.SetIsReadOnly();
                 break;
             }

@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Projet_final.Pages.Public"
+    xmlns:models="using:Projet_final.Models"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
@@ -37,7 +38,7 @@
         </StackPanel>
 
 
-        <!-- BARRE DE RECHERCHE -->
+        <!-- BARRE DE RECHERCHE 
 
         <Grid Grid.Row="1"
               Margin="0,0,0,15">
@@ -60,7 +61,7 @@
                       Margin="14,0,0,0"
                       IsHitTestVisible="False"/>
 
-        </Grid>
+        </Grid>-->
 
 
         <!-- LISTE DES ACTIVITES -->
@@ -68,11 +69,11 @@
         <Grid Grid.Row="2">
 
             <GridView x:Name="gvActivites"
-                      ItemsSource="{x:Bind ActivitesAffichees, Mode=OneWay}"
+                      
                       SelectionMode="None"
                       IsItemClickEnabled="False"
-                      Loaded="gvActivites_Loaded"
-                      SizeChanged="gvActivites_SizeChanged"
+                      
+                      
                       ScrollViewer.HorizontalScrollMode="Disabled"
                       ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                       ScrollViewer.VerticalScrollBarVisibility="Auto">
@@ -118,7 +119,7 @@
 
                 <GridView.ItemTemplate>
 
-                    <DataTemplate x:DataType="local:CarteActivite">
+                    <DataTemplate x:DataType="models:Activite">
 
                         <Border Background="White"
                                 BorderBrush="#D9DEDB"
@@ -141,18 +142,17 @@
                                 <Border Grid.Row="0"
                                         Background="#E1EAE5"
                                         CornerRadius="7,7,0,0">
+                                    <Grid>
+                                        <Viewbox Width="55" Height="55"
+                                                 HorizontalAlignment="Center"
+                                                 VerticalAlignment="Center">
+                                            <SymbolIcon Symbol="Calendar"
+                                                        Foreground="#166534"/>
+                                        </Viewbox>
 
-                                    <Viewbox Width="55"
-                                             Height="55"
-                                             HorizontalAlignment="Center"
-                                             VerticalAlignment="Center">
-
-                                        <SymbolIcon
-                                            Symbol="{x:Bind Icone}"
-                                            Foreground="#166534"/>
-
-                                    </Viewbox>
-
+                                        <Image Source="{x:Bind UrlImgActivite}"
+                                               Stretch="UniformToFill"/>
+                                    </Grid>
                                 </Border>
 
 
@@ -166,22 +166,22 @@
                                     <!-- Nom de l'activité -->
 
                                     <TextBlock
-                                        Text="{x:Bind Nom}"
+                                        Text="{x:Bind NomActivite}"
                                         FontSize="18"
                                         FontWeight="SemiBold"
                                         Foreground="#17211D"
                                         TextTrimming="CharacterEllipsis"/>
 
 
-                                    <!-- Catégorie -->
+                                    <!-- Catégorie 
 
                                     <TextBlock
                                         Text="{x:Bind NomCategorie}"
                                         FontSize="13"
-                                        Foreground="#64746C"/>
+                                        Foreground="#64746C"/>-->
 
 
-                                    <!-- Moyenne des évaluations -->
+                                    <!-- Moyenne des évaluations 
 
                                     <StackPanel Orientation="Horizontal"
                                                 Spacing="8">
@@ -196,8 +196,7 @@
                                                 IsReadOnly="True"
                                                 IsClearEnabled="False">
 
-                                                <!-- Personnalisation des couleurs
-                                                     des étoiles du RatingControl. -->
+                                                
 
                                                 <RatingControl.Resources>
 
@@ -233,13 +232,13 @@
                                             FontSize="13"
                                             VerticalAlignment="Center"/>
 
-                                    </StackPanel>
+                                    </StackPanel>-->
 
 
                                     <!-- Prix de vente -->
 
                                     <TextBlock
-                                        Text="{x:Bind PrixAffiche}"
+                                        Text="{x:Bind PrixVente}"
                                         FontSize="18"
                                         FontWeight="SemiBold"
                                         Foreground="#17211D"/>
@@ -257,7 +256,7 @@
                                         CornerRadius="6"
                                         HorizontalAlignment="Stretch"
                                         Padding="10,8"
-                                        Click="btnVoirSeances_Click"/>
+                                       />
 
                                 </StackPanel>
 
@@ -272,7 +271,7 @@
             </GridView>
 
 
-            <!-- Message affiché si la recherche ne retourne rien -->
+            <!-- Message affiché si la recherche ne retourne rien 
 
             <TextBlock x:Name="tbAucunResultat"
                        Text="Aucune activité trouvée."
@@ -281,7 +280,7 @@
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"
                        Visibility="Collapsed"
-                       IsHitTestVisible="False"/>
+                       IsHitTestVisible="False"/>-->
 
         </Grid>
 
