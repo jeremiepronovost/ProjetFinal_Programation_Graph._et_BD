@@ -76,6 +76,171 @@ namespace Projet_final.Singletons
             }
         }
 
+        public void chargerListeCategories()
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM categorie";
+
+            con.Open();
+            using var r = commande.ExecuteReader();
+
+            listeCategories.Clear();
+
+            while (r.Read())
+            {
+                int idCategorie = r.GetInt32("id_categorie");
+                string nomCategorie = r.GetString("nom_categorie");
+
+                Categorie c = new Categorie
+                {
+                    IdCategorie = idCategorie,
+                    NomCategorie = nomCategorie
+                };
+
+                listeCategories.Add(c);
+            }
+        }
+
+        public void chargerListeSeances()
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM seance";
+
+            con.Open();
+            using var r = commande.ExecuteReader();
+
+            listeSeances.Clear();
+
+            while (r.Read())
+            {
+                int idSeance = r.GetInt32("id_seance");
+                DateTime dateSeance = r.GetDateTime("date_seance");
+                TimeOnly heureDebut = TimeOnly.FromTimeSpan(r.GetTimeSpan("heure_debut"));
+                TimeOnly heureFin = TimeOnly.FromTimeSpan(r.GetTimeSpan("heure_fin"));
+                int placesMax = r.GetInt32("places_max");
+                int placesOccupees = r.GetInt32("places_occupees");
+                int idActivite = r.GetInt32("id_activite");
+
+                Seance s = new Seance
+                {
+                    IdSeance = idSeance,
+                    DateSeance = dateSeance,
+                    HeureDebut = heureDebut,
+                    HeureFin = heureFin,
+                    PlacesMax = placesMax,
+                    PlacesOccupees = placesOccupees,
+                    IdActivite = idActivite
+                };
+
+                listeSeances.Add(s);
+            }
+        }
+
+        public void chargerListeSeancesActivite(int idActiviteRecherchee)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM seance WHERE id_activite = @idActivite";
+            commande.Parameters.AddWithValue("@idActivite", idActiviteRecherchee);
+
+            con.Open();
+            using var r = commande.ExecuteReader();
+
+            listeSeances.Clear();
+
+            while (r.Read())
+            {
+                int idSeance = r.GetInt32("id_seance");
+                DateTime dateSeance = r.GetDateTime("date_seance");
+                TimeOnly heureDebut = TimeOnly.FromTimeSpan(r.GetTimeSpan("heure_debut"));
+                TimeOnly heureFin = TimeOnly.FromTimeSpan(r.GetTimeSpan("heure_fin"));
+                int placesMax = r.GetInt32("places_max");
+                int placesOccupees = r.GetInt32("places_occupees");
+                int idActivite = r.GetInt32("id_activite");
+
+                Seance s = new Seance
+                {
+                    IdSeance = idSeance,
+                    DateSeance = dateSeance,
+                    HeureDebut = heureDebut,
+                    HeureFin = heureFin,
+                    PlacesMax = placesMax,
+                    PlacesOccupees = placesOccupees,
+                    IdActivite = idActivite
+                };
+
+                listeSeances.Add(s);
+            }
+        }
+
+        public void chargerListeAdherents()
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM adherent";
+
+            con.Open();
+            using var r = commande.ExecuteReader();
+
+            listeAdherents.Clear();
+
+            while (r.Read())
+            {
+                string numeroAdherent = r.GetString("numero_adherent");
+                string nom = r.GetString("nom");
+                string prenom = r.GetString("prenom");
+                string adresse = r.GetString("adresse");
+                DateTime dateNaissance = r.GetDateTime("date_naissance");
+                int age = r.GetInt32("age");
+
+                Adherent a = new Adherent
+                {
+                    Numero_Adherent = numeroAdherent,
+                    Nom = nom,
+                    Prenom = prenom,
+                    Adresse = adresse,
+                    Date_Naissance = dateNaissance,
+                    Age = age
+                };
+
+                listeAdherents.Add(a);
+            }
+        }
+
+        public void chargerListeInscriptions()
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT * FROM inscription";
+
+            con.Open();
+            using var r = commande.ExecuteReader();
+
+            listeInscriptions.Clear();
+
+            while (r.Read())
+            {
+                string numeroAdherent = r.GetString("numero_adherent");
+                int idSeance = r.GetInt32("id_seance");
+                int noteAppreciation = r.GetInt32("note_appreciation");
+
+                Inscription i = new Inscription
+                {
+                    Numero_adherent = numeroAdherent,
+                    Id_Seance = idSeance,
+                    Note_Appreciation = noteAppreciation
+                };
+
+                listeInscriptions.Add(i);
+            }
+        }
 
 
     }
