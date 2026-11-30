@@ -17,10 +17,11 @@ namespace Projet_final.Models
         public int PlacesOccupees { get; set; }
         public int IdActivite { get; set; }
 
-        public int Place_Disponibles()
-        {
-            return PlacesMax-PlacesOccupees;
-        }
+        public int PlacesDisponibles => PlacesMax - PlacesOccupees;
+        public string DateAffichee => DateSeance.ToString("D");
+        public string DateAfficheeMois => DateSeance.ToString("MMMM");
+        public string HeureDebutAffichee => HeureDebut.ToString("HH\\:mm");
+        public string HeureFinAffichee => HeureFin.ToString("HH\\:mm");
 
 
     }

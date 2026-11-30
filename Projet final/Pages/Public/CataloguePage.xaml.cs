@@ -22,8 +22,16 @@ namespace Projet_final.Pages.Public
             gvActivites.ItemsSource = GestionBD.GetInstance().listeActivites;
         }
 
+        private void btnVoirSeances_Click(object sender, RoutedEventArgs e)
+        {
+            Button button = (Button)sender;
+            int idActivite = (int)button.Tag;
+            GestionBD.GetInstance().chargerListeSeancesActivite(idActivite);
+            Frame.Navigate(typeof(DetailsActivitePage));
+        }
 
-        
+
+
 
 
         //// AFFICHAGE DES ACTIVITES

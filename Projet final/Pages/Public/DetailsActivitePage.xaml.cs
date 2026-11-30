@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using Projet_final.Singletons;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -26,6 +27,18 @@ namespace Projet_final.Pages.Public
         public DetailsActivitePage()
         {
             InitializeComponent();
+            LvListeDeSeance.ItemsSource = GestionBD.GetInstance().listeSeances;
+
+        }
+
+        private void btnInscription_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(CataloguePage));
         }
     }
 }

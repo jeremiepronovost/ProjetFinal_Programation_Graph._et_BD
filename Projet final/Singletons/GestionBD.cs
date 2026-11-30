@@ -50,7 +50,7 @@ namespace Projet_final.Singletons
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "Select * from activite";
+            commande.CommandText = "Select * from activite INNER JOIN categorie c ON activite.id_categorie = c.id_categorie";
             con.Open();
             using var r = commande.ExecuteReader();
             listeActivites.Clear();
@@ -62,6 +62,7 @@ namespace Projet_final.Singletons
                 double prixVente = r.GetDouble("prix_vente");
                 int idCategorie = r.GetInt32("id_categorie");
                 string urlImg = r.GetString("url_img_activite");
+                string nomCategorie = r.GetString("nom_categorie");
 
                 Activite a = new Activite
                 {
@@ -70,7 +71,8 @@ namespace Projet_final.Singletons
                     CoutOrganisation = coutOrganisation,
                     PrixVente = prixVente,
                     IdCategorie = idCategorie,
-                    UrlImgActivite = urlImg
+                    UrlImgActivite = urlImg,
+                    NomCategorie = nomCategorie
                 };
                 listeActivites.Add(a);
             }

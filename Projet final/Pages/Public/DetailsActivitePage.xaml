@@ -3,12 +3,155 @@
     x:Class="Projet_final.Pages.Public.DetailsActivitePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:Projet_final.Models"
     xmlns:local="using:Projet_final.Pages.Public"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    Background="#F8F9F8">
 
-    <Grid>
+    <Grid Padding="22">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0"
+                    Spacing="8"
+                    Margin="0,0,0,20">
+
+            <TextBlock Text="Séances disponibles"
+                       FontSize="30"
+                       FontWeight="SemiBold"
+                       Foreground="#17211D"/>
+
+            <TextBlock Text="Choisissez la séance qui vous convient."
+                       FontSize="15"
+                       Foreground="#64746C"
+                       TextWrapping="Wrap"/>
+            <Button Content="btnRetour"
+                    Click="Button_Click"/>
+
+        </StackPanel>
+
+        <ListView Grid.Row="1"
+                  x:Name="LvListeDeSeance"
+                  SelectionMode="None"
+                  IsItemClickEnabled="False">
+
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Margin" Value="0,0,0,12"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:Seance">
+
+                    <Border Background="White"
+                            BorderBrush="#D9DEDB"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="18,14">
+
+                        <Grid ColumnSpacing="20">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0"
+        Background="#E1EAE5"
+        CornerRadius="8"
+        Width="64"
+        Height="64">
+                                <StackPanel VerticalAlignment="Center"
+                HorizontalAlignment="Center">
+                                    <TextBlock Text="{x:Bind DateSeance.Day}"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Foreground="#166534"
+                   HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{x:Bind DateAfficheeMois}"
+                   FontSize="12"
+                   Foreground="#166534"
+                   HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <StackPanel Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Spacing="4">
+
+                                <TextBlock Text="{x:Bind DateAffichee}"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Foreground="#17211D"/>
+
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="&#xE121;"
+                                              FontSize="14"
+                                              Foreground="#64746C"/>
+                                    <TextBlock Text="{x:Bind HeureDebut}"
+                                               Foreground="#64746C"/>
+                                    <TextBlock Text="→"
+                                               Foreground="#64746C"/>
+                                    <TextBlock Text="{x:Bind HeureFin}"
+                                               Foreground="#64746C"/>
+                                </StackPanel>
+
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2"
+                                        VerticalAlignment="Center"
+                                        HorizontalAlignment="Center"
+                                        Spacing="2">
+
+                                <TextBlock Text="{x:Bind PlacesDisponibles}"
+                                           FontSize="22"
+                                           FontWeight="Bold"
+                                           Foreground="#166534"
+                                           HorizontalAlignment="Center"/>
+
+                                <TextBlock Text="places restantes"
+                                           FontSize="12"
+                                           Foreground="#64746C"/>
+
+                                <TextBlock FontSize="11"
+                                           Foreground="#64746C"
+                                           HorizontalAlignment="Center">
+                                    <Run Text="sur"/>
+                                    <Run Text="{x:Bind PlacesMax}"/>
+                                </TextBlock>
+
+                            </StackPanel>
+
+                            <Button Grid.Column="3"
+                                    x:Name="btnInscription"
+                                    Content="S'inscrire"
+                                    Click="btnInscription_Click"
+                                    Background="#166534"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    CornerRadius="6"
+                                    Padding="18,8"
+                                    VerticalAlignment="Center"
+                                    />
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
 
     </Grid>
 </Page>

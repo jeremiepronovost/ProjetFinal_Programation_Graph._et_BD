@@ -173,12 +173,12 @@
                                         TextTrimming="CharacterEllipsis"/>
 
 
-                                    <!-- Catégorie 
+                                    <!-- Catégorie -->
 
                                     <TextBlock
                                         Text="{x:Bind NomCategorie}"
                                         FontSize="13"
-                                        Foreground="#64746C"/>-->
+                                        Foreground="#64746C"/>
 
 
                                     <!-- Moyenne des évaluations 
@@ -236,8 +236,8 @@
 
 
                                     <!-- Prix de vente -->
-                                    <StackPanel Orientation="Horizontal"
->                                       <TextBlock
+                                    <StackPanel Orientation="Horizontal">                                       
+                                        <TextBlock
                                         Text="{x:Bind PrixVente}"
                                         FontSize="18"
                                         FontWeight="SemiBold"
@@ -264,6 +264,7 @@
                                         CornerRadius="6"
                                         HorizontalAlignment="Stretch"
                                         Padding="10,8"
+                                        Click="btnVoirSeances_Click"
                                        />
 
                                 </StackPanel>

@@ -13,6 +13,7 @@ namespace Projet_final.Models
         public double PrixVente { get; set; }
         public string UrlImgActivite { get; set; }
         public int IdCategorie { get; set; }
+        public string NomCategorie { get; set; }
 
 
     }
