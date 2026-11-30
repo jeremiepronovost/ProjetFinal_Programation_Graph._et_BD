@@ -40,5 +40,10 @@ namespace Projet_final.Pages.Public
         {
             Frame.Navigate(typeof(CataloguePage));
         }
+
+        private void btnDesinscription_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

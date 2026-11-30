@@ -50,7 +50,7 @@ namespace Projet_final.Singletons
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = con;
-            commande.CommandText = "Select * from activite INNER JOIN categorie c ON activite.id_categorie = c.id_categorie";
+            commande.CommandText = "SELECT a.id_activite, a.nom_activite, a.cout_organisation, a.prix_vente, a.id_categorie, a.url_img_activite, c.nom_categorie, ROUND(AVG(i.note_appreciation), 2) AS moyenne_notes FROM activite a INNER JOIN categorie c ON a.id_categorie = c.id_categorie LEFT JOIN seance s ON a.id_activite = s.id_activite LEFT JOIN inscription i ON s.id_seance = i.id_seance GROUP BY a.id_activite, c.nom_categorie;";
             con.Open();
             using var r = commande.ExecuteReader();
             listeActivites.Clear();
@@ -63,6 +63,7 @@ namespace Projet_final.Singletons
                 int idCategorie = r.GetInt32("id_categorie");
                 string urlImg = r.GetString("url_img_activite");
                 string nomCategorie = r.GetString("nom_categorie");
+                double noteMoyenne = r.GetDouble("moyenne_notes");
 
                 Activite a = new Activite
                 {
@@ -72,7 +73,8 @@ namespace Projet_final.Singletons
                     PrixVente = prixVente,
                     IdCategorie = idCategorie,
                     UrlImgActivite = urlImg,
-                    NomCategorie = nomCategorie
+                    NomCategorie = nomCategorie,
+                    NoteMoyenne = noteMoyenne,
                 };
                 listeActivites.Add(a);
             }

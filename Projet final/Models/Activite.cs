@@ -14,6 +14,7 @@ namespace Projet_final.Models
         public string UrlImgActivite { get; set; }
         public int IdCategorie { get; set; }
         public string NomCategorie { get; set; }
+        public double NoteMoyenne { get; set; }
 
 
     }

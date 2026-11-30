@@ -7,265 +7,206 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Background="#F8F9F8">
+    Background="#F5F7F5">
 
-    <Grid Padding="22">
+    <Grid Padding="28">
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-
-        <!-- EN-TETE DU CATALOGUE -->
-
+        <!-- EN-TÊTE -->
         <StackPanel Grid.Row="0"
                     Spacing="8"
-                    Margin="0,0,0,20">
+                    Margin="0,0,0,28">
 
             <TextBlock Text="Nos activités"
-                       FontSize="30"
-                       FontWeight="SemiBold"
+                       FontSize="32"
+                       FontWeight="Bold"
                        Foreground="#17211D"/>
 
             <TextBlock
-                Text="Découvrez les activités proposées par notre centre."
+                Text="Découvrez les activités proposées par notre centre et trouvez celle qui vous correspond."
                 FontSize="15"
-                Foreground="#64746C"
+                Foreground="#718078"
                 TextWrapping="Wrap"/>
 
+            <Border Height="3"
+                    Width="55"
+                    Background="#166534"
+                    CornerRadius="2"
+                    HorizontalAlignment="Left"
+                    Margin="0,8,0,0"/>
         </StackPanel>
 
-
-        <!-- BARRE DE RECHERCHE 
-
-        <Grid Grid.Row="1"
-              Margin="0,0,0,15">
-
-            <TextBox x:Name="txtRecherche"
-                     PlaceholderText="Rechercher une activité..."
-                     Background="White"
-                     BorderBrush="#D9DEDB"
-                     BorderThickness="1"
-                     CornerRadius="8"
-                     Padding="40,12,12,12"
-                     MinHeight="44"
-                     TextChanged="txtRecherche_TextChanged"/>
-
-            <FontIcon Glyph="&#xE721;"
-                      FontSize="16"
-                      Foreground="#64746C"
-                      HorizontalAlignment="Left"
-                      VerticalAlignment="Center"
-                      Margin="14,0,0,0"
-                      IsHitTestVisible="False"/>
-
-        </Grid>-->
-
-
-        <!-- LISTE DES ACTIVITES -->
-
-        <Grid Grid.Row="2">
+        <!-- CATALOGUE -->
+        <Grid Grid.Row="1">
 
             <GridView x:Name="gvActivites"
-                      
                       SelectionMode="None"
                       IsItemClickEnabled="False"
-                      
-                      
                       ScrollViewer.HorizontalScrollMode="Disabled"
                       ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      Padding="0,0,5,10">
 
-
-                <!-- Disposition des cartes sur deux colonnes maximum -->
-
+                <!-- DISPOSITION -->
                 <GridView.ItemsPanel>
-
                     <ItemsPanelTemplate>
-
                         <ItemsWrapGrid Orientation="Horizontal"
-                                       ItemWidth="260"
-                                       MaximumRowsOrColumns="2"/>
-
+                                       ItemWidth="500"
+                                       MaximumRowsOrColumns="3"/>
                     </ItemsPanelTemplate>
-
                 </GridView.ItemsPanel>
 
-
+                <!-- STYLE DES ÉLÉMENTS -->
                 <GridView.ItemContainerStyle>
-
                     <Style TargetType="GridViewItem">
-
-                        <Setter Property="Padding"
-                                Value="0"/>
-
-                        <Setter Property="Margin"
-                                Value="0"/>
-
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Margin" Value="0,0,16,18"/>
                         <Setter Property="HorizontalContentAlignment"
                                 Value="Stretch"/>
-
                         <Setter Property="VerticalContentAlignment"
                                 Value="Stretch"/>
-
                     </Style>
-
                 </GridView.ItemContainerStyle>
 
-
-                <!-- MODELE D'UNE CARTE D'ACTIVITE -->
-
+                <!-- CARTE D'ACTIVITÉ -->
                 <GridView.ItemTemplate>
 
                     <DataTemplate x:DataType="models:Activite">
 
                         <Border Background="White"
-                                BorderBrush="#D9DEDB"
+                                BorderBrush="#E4EAE5"
                                 BorderThickness="1"
-                                CornerRadius="8"
-                                Margin="0,0,10,10">
+                                CornerRadius="12"
+                                >
 
                             <Grid>
 
                                 <Grid.RowDefinitions>
-                                    <RowDefinition Height="150"/>
+                                    <RowDefinition Height="300"/>
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
 
+                                <!-- IMAGE -->
+                                <Grid Grid.Row="0"
+                                      Background="#E1EAE5">
 
-                                <!-- Icône temporaire.
-                                     Elle sera remplacée par l'image
-                                     provenant de la base de données. -->
+                                    <Image Source="{x:Bind UrlImgActivite}"
+                                           Stretch="UniformToFill"/>
 
-                                <Border Grid.Row="0"
-                                        Background="#E1EAE5"
-                                        CornerRadius="7,7,0,0">
-                                    <Grid>
-                                        <Viewbox Width="55" Height="55"
-                                                 HorizontalAlignment="Center"
-                                                 VerticalAlignment="Center">
-                                            <SymbolIcon Symbol="Calendar"
-                                                        Foreground="#166534"/>
-                                        </Viewbox>
+                                    <!-- Icône si aucune image -->
+                                    <Viewbox Width="45"
+                                             Height="45"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Center"
+                                             IsHitTestVisible="False">
+                                        
+                                    </Viewbox>
 
-                                        <Image Source="{x:Bind UrlImgActivite}"
-                                               Stretch="UniformToFill"/>
-                                    </Grid>
-                                </Border>
+                                </Grid>
 
-
-                                <!-- INFORMATIONS DE L'ACTIVITE -->
-
+                                <!-- INFORMATIONS -->
                                 <StackPanel Grid.Row="1"
-                                            Padding="13"
-                                            Spacing="9">
+                                            Padding="17"
+                                            Spacing="10">
 
-
-                                    <!-- Nom de l'activité -->
-
+                                    <!-- NOM -->
                                     <TextBlock
                                         Text="{x:Bind NomActivite}"
-                                        FontSize="18"
+                                        FontSize="19"
                                         FontWeight="SemiBold"
                                         Foreground="#17211D"
-                                        TextTrimming="CharacterEllipsis"/>
+                                        TextTrimming="CharacterEllipsis"
+                                        MaxLines="1"/>
 
-
-                                    <!-- Catégorie -->
-
-                                    <TextBlock
-                                        Text="{x:Bind NomCategorie}"
-                                        FontSize="13"
-                                        Foreground="#64746C"/>
-
-
-                                    <!-- Moyenne des évaluations 
-
-                                    <StackPanel Orientation="Horizontal"
-                                                Spacing="8">
-
-                                        <Viewbox Width="90"
-                                                 Height="20">
-
-                                            <RatingControl
-                                                x:Name="rcMoyenneNotes"
-                                                Value="{x:Bind MoyenneNotes}"
-                                                MaxRating="5"
-                                                IsReadOnly="True"
-                                                IsClearEnabled="False">
-
-                                                
-
-                                                <RatingControl.Resources>
-
-                                                    <SolidColorBrush
-                                                        x:Key="RatingControlSelectedForeground"
-                                                        Color="#D97706"/>
-
-                                                    <SolidColorBrush
-                                                        x:Key="RatingControlUnselectedForeground"
-                                                        Color="#D97706"/>
-
-                                                    <SolidColorBrush
-                                                        x:Key="RatingControlPointerOverSelectedForeground"
-                                                        Color="#D97706"/>
-
-                                                    <SolidColorBrush
-                                                        x:Key="RatingControlPointerOverUnselectedForeground"
-                                                        Color="#D97706"/>
-
-                                                    <SolidColorBrush
-                                                        x:Key="RatingControlPlaceholderForeground"
-                                                        Color="#D97706"/>
-
-                                                </RatingControl.Resources>
-
-                                            </RatingControl>
-
-                                        </Viewbox>
+                                    <!-- CATÉGORIE -->
+                                    <Border Background="#EDF5EF"
+                                            CornerRadius="5"
+                                            Padding="9,4"
+                                            HorizontalAlignment="Left">
 
                                         <TextBlock
-                                            Text="{x:Bind NoteAffichee}"
-                                            Foreground="#D97706"
-                                            FontSize="13"
+                                            Text="{x:Bind NomCategorie}"
+                                            FontSize="12"
+                                            FontWeight="Medium"
+                                            Foreground="#166534"/>
+                                    </Border>
+
+                                    <!-- ÉVALUATION -->
+                                    <StackPanel Orientation="Horizontal"
+                                                Spacing="6">
+
+                                        <FontIcon Glyph="&#xE735;"
+                                                  FontSize="15"
+                                                  Foreground="#E5A000"/>
+
+                                        <TextBlock
+                                            Text="{x:Bind NoteMoyenne}"
+                                            FontSize="14"
+                                            FontWeight="SemiBold"
+                                            Foreground="#37443C"
                                             VerticalAlignment="Center"/>
 
-                                    </StackPanel>-->
-
-
-                                    <!-- Prix de vente -->
-                                    <StackPanel Orientation="Horizontal">                                       
                                         <TextBlock
-                                        Text="{x:Bind PrixVente}"
-                                        FontSize="18"
-                                        FontWeight="SemiBold"
-                                        Foreground="#17211D"/>
-                                        <TextBlock
-                                        Text=" $"
-                                        FontSize="18"
-                                        FontWeight="SemiBold"
-                                        Foreground="#17211D"/>
+                                            Text="Note moyenne"
+                                            FontSize="12"
+                                            Foreground="#87938B"
+                                            VerticalAlignment="Center"/>
+                                    </StackPanel>
 
+                                    <!-- SÉPARATEUR -->
+                                    <Border Height="1"
+                                            Background="#E9EEEA"
+                                            Margin="0,3,0,3"/>
 
-                                    </StackPanel>     
+                                    <!-- PRIX ET BOUTON -->
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
 
+                                        <StackPanel Grid.Column="0"
+                                                    VerticalAlignment="Center"
+                                                    Spacing="2">
 
-                                    <!-- Accès aux séances -->
+                                            <TextBlock Text="À partir de"
+                                                       FontSize="12"
+                                                       Foreground="#87938B"/>
 
-                                    <Button
-                                        x:Name="btnVoirSeances"
-                                        Content="Voir les séances"
-                                        Tag="{x:Bind IdActivite}"
-                                        Background="#166534"
-                                        Foreground="White"
-                                        BorderThickness="0"
-                                        CornerRadius="6"
-                                        HorizontalAlignment="Stretch"
-                                        Padding="10,8"
-                                        Click="btnVoirSeances_Click"
-                                       />
+                                            <StackPanel Orientation="Horizontal"
+                                                        Spacing="3">
+
+                                                <TextBlock
+                                                    Text="{x:Bind PrixVente}"
+                                                    FontSize="22"
+                                                    FontWeight="Bold"
+                                                    Foreground="#166534"/>
+
+                                                <TextBlock Text="$"
+                                                           FontSize="19"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#166534"
+                                                           VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <Button
+                                            Grid.Column="1"
+                                            x:Name="btnVoirSeances"
+                                            Content="Voir les séances"
+                                            Tag="{x:Bind IdActivite}"
+                                            Background="#166534"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            CornerRadius="7"
+                                            Padding="14,10"
+                                            VerticalAlignment="Center"
+                                            Click="btnVoirSeances_Click"/>
+                                    </Grid>
 
                                 </StackPanel>
 
@@ -279,17 +220,15 @@
 
             </GridView>
 
-
-            <!-- Message affiché si la recherche ne retourne rien 
-
+            <!-- AUCUN RÉSULTAT -->
             <TextBlock x:Name="tbAucunResultat"
-                       Text="Aucune activité trouvée."
-                       Foreground="#64746C"
+                       Text="Aucune activité disponible."
+                       Foreground="#718078"
                        FontSize="16"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"
                        Visibility="Collapsed"
-                       IsHitTestVisible="False"/>-->
+                       IsHitTestVisible="False"/>
 
         </Grid>
 

@@ -20,7 +20,18 @@
         <StackPanel Grid.Row="0"
                     Spacing="8"
                     Margin="0,0,0,20">
-
+            
+            
+            <Button Content="Retour"
+        Click="Button_Click"
+                     Background="#166534"
+ Foreground="White"
+ BorderThickness="0"
+ CornerRadius="6"
+ Padding="18,8"
+ VerticalAlignment="Center"
+        />
+            
             <TextBlock Text="Séances disponibles"
                        FontSize="30"
                        FontWeight="SemiBold"
@@ -30,8 +41,9 @@
                        FontSize="15"
                        Foreground="#64746C"
                        TextWrapping="Wrap"/>
-            <Button Content="btnRetour"
-                    Click="Button_Click"/>
+            
+            
+            
 
         </StackPanel>
 
@@ -142,7 +154,34 @@
                                     CornerRadius="6"
                                     Padding="18,8"
                                     VerticalAlignment="Center"
+                                     Visibility="Collapsed"
                                     />
+
+                            <Button Grid.Column="3"
+                                    x:Name="btnDesinscription"
+                                    Content="Se desinscrire"
+                                    Click="btnDesinscription_Click"
+                                    Background="White"
+                                    Foreground="#166534"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="18,8"
+                                    VerticalAlignment="Center"
+                                    BorderBrush="#166534"
+                                    Visibility="Collapsed"
+                                    />
+
+                            <TextBlock Grid.Column="3"
+                                       Text="veuillez vous connecter pour vous inscrire"
+                                       FontSize="20"
+                                       Width="250"
+                                       TextWrapping="Wrap"
+                                        FontWeight="Bold"
+                                        Foreground="#166534"
+                                        HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       />      
+
 
                         </Grid>
 
