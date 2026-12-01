@@ -1,17 +1,19 @@
 
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-
-using Projet_final.Pages.Public;
-using Projet_final.Pages.Administration.Adherents;
+using MySqlX.XDevAPI;
 using Projet_final.Pages.Administration.Activites;
-
+using Projet_final.Pages.Administration.Adherents;
+using Projet_final.Pages.Public;
+using Projet_final.Singletons;
 using System.Threading.Tasks;
 
 namespace Projet_final
 {
     public sealed partial class MainWindow : Window
     {
+        private GestionSession session = GestionSession.getInstance();
+
         public MainWindow()
         {
             this.InitializeComponent();
@@ -57,8 +59,11 @@ namespace Projet_final
 
 
                 case "adherents":
-
-                    mainFrame.Navigate(typeof(AdherentsPage));
+                    if (session.EstAdministrateur)
+                    {
+                        mainFrame.Navigate(typeof(AdherentsPage));
+                    }
+                   
 
                     break;
 

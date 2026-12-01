@@ -246,6 +246,252 @@ namespace Projet_final.Singletons
             }
         }
 
+        // Recherche d'un adhérent lors de la connexion.
+        public Adherent rechercherAdherent(string numeroAdherent)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = @"SELECT * FROM adherent
+                             WHERE numero_adherent = @numeroAdherent";
+
+            commande.Parameters.AddWithValue("@numeroAdherent", numeroAdherent);
+
+            con.Open();
+
+            using var r = commande.ExecuteReader();
+
+            if (r.Read())
+            {
+                Adherent a = new Adherent
+                {
+                    Numero_Adherent = r.GetString("numero_adherent"),
+                    Nom = r.GetString("nom"),
+                    Prenom = r.GetString("prenom"),
+                    Adresse = r.GetString("adresse"),
+                    Date_Naissance = r.GetDateTime("date_naissance"),
+                    Age = r.GetInt32("age")
+                };
+
+                return a;
+            }
+
+            return null;
+        }
+
+        // Recherche d'un administrateur lors de la connexion.
+        public Administrateur rechercherAdministrateur(
+            string nomUtilisateur, string motDePasse)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandText = @"SELECT id_administrateur, nom_utilisateur
+                             FROM administrateur
+                             WHERE nom_utilisateur = @nomUtilisateur
+                             AND BINARY mot_de_passe = @motDePasse";
+
+            commande.Parameters.AddWithValue("@nomUtilisateur", nomUtilisateur);
+            commande.Parameters.AddWithValue("@motDePasse", motDePasse);
+
+            con.Open();
+
+            using var r = commande.ExecuteReader();
+
+            if (r.Read())
+            {
+                Administrateur a = new Administrateur
+                {
+                    Id_Administrateur = r.GetInt32("id_administrateur"),
+                    Nom_Utilisateur = r.GetString("nom_utilisateur")
+                };
+
+                return a;
+            }
+
+            return null;
+        }
+
+        // AJOUT D'UN ADHERENT
+        public void ajouterAdherent(Adherent a)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"INSERT INTO adherent
+        (nom, prenom, adresse, date_naissance)
+        VALUES (@nom, @prenom, @adresse, @dateNaissance)";
+
+            commande.Parameters.AddWithValue("@nom", a.Nom);
+            commande.Parameters.AddWithValue("@prenom", a.Prenom);
+            commande.Parameters.AddWithValue("@adresse", a.Adresse);
+            commande.Parameters.AddWithValue("@dateNaissance", a.Date_Naissance.Date);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+        // MODIFICATION D'UN ADHERENT
+        public void modifierAdherent(Adherent a)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"UPDATE adherent
+        SET nom = @nom,
+            prenom = @prenom,
+            adresse = @adresse,
+            date_naissance = @dateNaissance,
+            age = TIMESTAMPDIFF(YEAR, @dateNaissance, CURDATE())
+        WHERE numero_adherent = @numeroAdherent";
+
+            commande.Parameters.AddWithValue("@nom", a.Nom);
+            commande.Parameters.AddWithValue("@prenom", a.Prenom);
+            commande.Parameters.AddWithValue("@adresse", a.Adresse);
+            commande.Parameters.AddWithValue("@dateNaissance", a.Date_Naissance.Date);
+            commande.Parameters.AddWithValue("@numeroAdherent", a.Numero_Adherent);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+        // RECUPERATION DES INSCRIPTIONS D'UN ADHERENT
+        public ObservableCollection<DetailInscription>
+            rechercherInscriptionsAdherent(string numeroAdherent)
+        {
+            ObservableCollection<DetailInscription> inscriptions =
+                new ObservableCollection<DetailInscription>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"
+        SELECT s.id_seance, a.nom_activite,
+               s.date_seance, s.heure_debut,
+               s.heure_fin, i.note_appreciation
+        FROM inscription i
+        INNER JOIN seance s ON i.id_seance = s.id_seance
+        INNER JOIN activite a ON s.id_activite = a.id_activite
+        WHERE i.numero_adherent = @numeroAdherent
+        ORDER BY s.date_seance, s.heure_debut";
+
+            commande.Parameters.AddWithValue(
+                "@numeroAdherent", numeroAdherent);
+
+            con.Open();
+
+            using var r = commande.ExecuteReader();
+
+            while (r.Read())
+            {
+                DetailInscription inscription = new DetailInscription
+                {
+                    IdSeance = r.GetInt32("id_seance"),
+
+                    NomActivite = r.GetString("nom_activite"),
+
+                    DateSeance = r.GetDateTime("date_seance"),
+
+                    HeureDebut = TimeOnly.FromTimeSpan(
+                        r.GetTimeSpan("heure_debut")),
+
+                    HeureFin = TimeOnly.FromTimeSpan(
+                        r.GetTimeSpan("heure_fin")),
+
+                    // Une inscription peut ne pas encore avoir de note.
+                    NoteAppreciation = r.IsDBNull(
+                        r.GetOrdinal("note_appreciation"))
+                        ? null : r.GetInt32("note_appreciation")
+                };
+
+                inscriptions.Add(inscription);
+            }
+
+            return inscriptions;
+        }
+
+        // SUPPRESSION D'UN ADHERENT
+        public void supprimerAdherent(string numeroAdherent)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+
+            con.Open();
+
+            // La transaction permet d'annuler toutes les opérations
+            // si une erreur survient pendant la suppression.
+            using MySqlTransaction transaction = con.BeginTransaction();
+
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.Transaction = transaction;
+
+            try
+            {
+                List<int> idSeances = new List<int>();
+
+                // Récupération des séances auxquelles l'adhérent est inscrit.
+                commande.CommandText = @"SELECT id_seance FROM inscription
+            WHERE numero_adherent = @numeroAdherent";
+
+                commande.Parameters.AddWithValue("@numeroAdherent", numeroAdherent);
+
+                using (var r = commande.ExecuteReader())
+                {
+                    while (r.Read())
+                    {
+                        idSeances.Add(r.GetInt32("id_seance"));
+                    }
+                }
+
+                // Suppression des inscriptions.
+                commande.CommandText = @"DELETE FROM inscription
+            WHERE numero_adherent = @numeroAdherent";
+
+                commande.ExecuteNonQuery();
+
+                // Suppression de l'adhérent.
+                commande.CommandText = @"DELETE FROM adherent
+            WHERE numero_adherent = @numeroAdherent";
+
+                if (commande.ExecuteNonQuery() == 0)
+                {
+                    throw new Exception("Cet adhérent n'existe plus.");
+                }
+
+                // Actualisation des places occupées des séances concernées.
+                foreach (int idSeance in idSeances)
+                {
+                    commande.Parameters.Clear();
+
+                    commande.CommandText = @"UPDATE seance
+                SET places_occupees = (
+                    SELECT COUNT(*) FROM inscription
+                    WHERE id_seance = @idSeance
+                )
+                WHERE id_seance = @idSeance";
+
+                    commande.Parameters.AddWithValue("@idSeance", idSeance);
+
+                    commande.ExecuteNonQuery();
+                }
+
+                transaction.Commit();
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        }
 
     }
 }

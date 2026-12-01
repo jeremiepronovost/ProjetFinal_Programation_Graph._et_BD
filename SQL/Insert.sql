@@ -6,7 +6,6 @@ DELETE FROM categorie;
 DELETE FROM inscription;
 
 
-
 INSERT INTO administrateur (nom_utilisateur, mot_de_passe) VALUES
 ('admin', SHA2('Admin123!', 256)),
 ('gestionnaire', SHA2('Gestion123!', 256));

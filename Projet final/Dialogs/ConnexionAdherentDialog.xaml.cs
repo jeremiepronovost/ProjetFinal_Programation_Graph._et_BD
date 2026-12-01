@@ -1,31 +1,66 @@
-using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+using Projet_final.Singletons;
+using System.Text.RegularExpressions;
 
 namespace Projet_final.Dialogs
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
-    public sealed partial class ConnexionAdherentDialog : Page
+    public sealed partial class ConnexionAdherentDialog : ContentDialog
     {
+        private GestionSession session = GestionSession.getInstance();
+
         public ConnexionAdherentDialog()
         {
-            InitializeComponent();
+            this.InitializeComponent();
+        }
+
+
+        // VALIDATION DU NUMERO D'IDENTIFICATION
+
+        private bool validerChamps()
+        {
+            tbErreurNumeroAdherent.Text = "";
+
+            if (txtNumeroAdherent.Text.Trim() == "")
+            {
+                tbErreurNumeroAdherent.Text =
+                    "Veuillez entrer votre numéro d'identification.";
+
+                return false;
+            }
+
+            if (!Regex.IsMatch(txtNumeroAdherent.Text.Trim(),
+                @"^\p{L}{2}-\d{4}-\d{3}$"))
+            {
+                tbErreurNumeroAdherent.Text =
+                    "Format obligatoire : AT-2003-152.";
+
+                return false;
+            }
+
+            return true;
+        }
+
+
+        // AUTHENTIFICATION
+
+        private void cdConnexionAdherent_PrimaryButtonClick(
+            ContentDialog sender,
+            ContentDialogButtonClickEventArgs args)
+        {
+            if (!validerChamps())
+            {
+                args.Cancel = true;
+                return;
+            }
+
+            if (!session.connecterAdherent(
+                txtNumeroAdherent.Text.Trim().ToUpper()))
+            {
+                tbErreurNumeroAdherent.Text =
+                    "Ce numéro d'identification ne correspond à aucun adhérent.";
+
+                args.Cancel = true;
+            }
         }
     }
 }

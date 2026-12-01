@@ -1,31 +1,167 @@
+
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
+using Projet_final.Models;
+using Projet_final.Singletons;
+using Projet_final.Pages.Public;
 using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+using System.Collections.ObjectModel;
 
 namespace Projet_final.Pages.Administration.Adherents
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
     public sealed partial class AdherentsPage : Page
     {
+        private GestionBD gestionBD = GestionBD.GetInstance();
+        private GestionSession session = GestionSession.getInstance();
+
+        private ObservableCollection<Adherent> adherentsAffiches =
+            new ObservableCollection<Adherent>();
+
+        public ObservableCollection<Adherent> AdherentsAffiches
+            => adherentsAffiches;
+
+
         public AdherentsPage()
         {
-            InitializeComponent();
+            this.InitializeComponent();
+        }
+
+
+        // CHARGEMENT DE LA PAGE
+
+        private async void pageAdherents_Loaded(
+            object sender, RoutedEventArgs e)
+        {
+            // Seul un administrateur peut accéder à cette page.
+
+            if (!session.EstAdministrateur)
+            {
+                Frame.Navigate(typeof(CataloguePage));
+                return;
+            }
+
+            try
+            {
+                gestionBD.chargerListeAdherents();
+
+                afficherAdherents(txtRecherche.Text);
+            }
+            catch (Exception ex)
+            {
+                ContentDialog dialogue = new ContentDialog();
+
+                dialogue.Title = "Erreur";
+
+                dialogue.Content =
+                    "Impossible de charger les adhérents.\n" + ex.Message;
+
+                dialogue.CloseButtonText = "Fermer";
+                dialogue.XamlRoot = this.XamlRoot;
+
+                await dialogue.ShowAsync();
+            }
+        }
+
+
+        // AFFICHAGE ET FILTRAGE DES ADHERENTS
+
+        private void afficherAdherents(string recherche)
+        {
+            adherentsAffiches.Clear();
+
+            recherche = recherche.Trim().ToLower();
+
+            foreach (Adherent adherent in gestionBD.listeAdherents)
+            {
+                string nomComplet =
+                    adherent.Prenom + " " + adherent.Nom;
+
+                if (nomComplet.ToLower().Contains(recherche) ||
+                    adherent.Numero_Adherent.ToLower().Contains(recherche))
+                {
+                    adherentsAffiches.Add(adherent);
+                }
+            }
+
+            tbNombreAdherents.Text =
+                adherentsAffiches.Count + " adhérent(s)";
+
+            if (adherentsAffiches.Count == 0)
+            {
+                tbAucunResultat.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                tbAucunResultat.Visibility = Visibility.Collapsed;
+            }
+        }
+
+
+        // RECHERCHE
+
+        private void txtRecherche_TextChanged(
+            object sender, TextChangedEventArgs e)
+        {
+            if (tbAucunResultat == null || tbNombreAdherents == null)
+            {
+                return;
+            }
+
+            afficherAdherents(txtRecherche.Text);
+        }
+
+
+        // AJOUT D'UN ADHERENT
+
+        private void btnAjouter_Click(
+            object sender, RoutedEventArgs e)
+        {
+            if (session.EstAdministrateur)
+            {
+                Frame.Navigate(typeof(NouveauAdherentPage));
+            }
+        }
+
+
+        // DETAILS D'UN ADHERENT
+
+        private void btnDetails_Click(
+            object sender, RoutedEventArgs e)
+        {
+            if (!session.EstAdministrateur)
+            {
+                return;
+            }
+
+            Button bouton = sender as Button;
+
+            Adherent adherent = bouton.Tag as Adherent;
+
+            if (adherent != null)
+            {
+                Frame.Navigate(typeof(DetailsAdherentPage), adherent);
+            }
+        }
+
+
+        // MODIFICATION D'UN ADHERENT
+
+        private void btnModifier_Click(
+            object sender, RoutedEventArgs e)
+        {
+            if (!session.EstAdministrateur)
+            {
+                return;
+            }
+
+            Button bouton = sender as Button;
+
+            Adherent adherent = bouton.Tag as Adherent;
+
+            if (adherent != null)
+            {
+                Frame.Navigate(typeof(ModifierAdherentPage), adherent);
+            }
         }
     }
 }
