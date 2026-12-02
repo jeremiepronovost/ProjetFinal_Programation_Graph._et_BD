@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Projet_final.Models
 {
-    internal class Administrateur
+    public class Administrateur
     {
 
         public int Id_Administrateur { get; set; }

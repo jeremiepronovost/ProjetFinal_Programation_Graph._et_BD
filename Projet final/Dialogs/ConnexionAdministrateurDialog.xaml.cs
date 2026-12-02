@@ -1,31 +1,70 @@
-using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+using Projet_final.Singletons;
 
 namespace Projet_final.Dialogs
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
-    public sealed partial class ConnexionAdministrateurDialog : Page
+    public sealed partial class ConnexionAdministrateurDialog : ContentDialog
     {
+        private GestionSession session = GestionSession.getInstance();
+
         public ConnexionAdministrateurDialog()
         {
-            InitializeComponent();
+            this.InitializeComponent();
+        }
+
+
+        // VALIDATION DES CHAMPS
+
+        private bool validerChamps()
+        {
+            bool valide = true;
+
+            tbErreurNomUtilisateur.Text = "";
+            tbErreurMotDePasse.Text = "";
+            tbErreurConnexion.Text = "";
+
+            if (txtNomUtilisateur.Text.Trim() == "")
+            {
+                tbErreurNomUtilisateur.Text =
+                    "Veuillez entrer votre nom d'utilisateur.";
+
+                valide = false;
+            }
+
+            if (pbMotDePasse.Password.Trim() == "")
+            {
+                tbErreurMotDePasse.Text =
+                    "Veuillez entrer votre mot de passe.";
+
+                valide = false;
+            }
+
+            return valide;
+        }
+
+
+        // AUTHENTIFICATION
+
+        private void cdConnexionAdministrateur_PrimaryButtonClick(
+            ContentDialog sender,
+            ContentDialogButtonClickEventArgs args)
+        {
+            if (!validerChamps())
+            {
+                // Empêche la fermeture du dialogue en cas d'erreur.
+                args.Cancel = true;
+                return;
+            }
+
+            if (!session.connecterAdministrateur(
+                txtNomUtilisateur.Text.Trim(),
+                pbMotDePasse.Password))
+            {
+                tbErreurConnexion.Text =
+                    "Le nom d'utilisateur ou le mot de passe est incorrect.";
+
+                args.Cancel = true;
+            }
         }
     }
 }

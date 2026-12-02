@@ -1,14 +1,186 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <Page
     x:Class="Projet_final.Pages.Administration.Adherents.NouveauAdherentPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Projet_final.Pages.Administration.Adherents"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    Background="#F8F9F8"
+    Loaded="pageNouveauAdherent_Loaded">
 
-    <Grid>
+    <ScrollViewer>
 
-    </Grid>
+        <StackPanel Padding="22" Spacing="15">
+
+            <!-- Retour à la liste des adhérents -->
+
+            <Button x:Name="btnRetour"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Foreground="#166534"
+                    Click="btnRetour_Click">
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <SymbolIcon Symbol="Back"/>
+                    <TextBlock Text="Retour aux adhérents"/>
+                </StackPanel>
+
+            </Button>
+
+            <TextBlock Text="Nouvel adhérent"
+                       FontSize="30"
+                       FontWeight="SemiBold"
+                       Foreground="#17211D"/>
+
+            <TextBlock
+                Text="Enregistrez un nouveau membre du centre de loisirs."
+                Foreground="#64746C"
+                TextWrapping="Wrap"/>
+
+
+            <!-- FORMULAIRE -->
+
+            <Border Background="White"
+                    BorderBrush="#D9DEDB"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="25">
+
+                <StackPanel Spacing="15">
+
+                    <TextBlock Text="Informations personnelles"
+                               FontSize="20"
+                               FontWeight="SemiBold"/>
+
+                    <Rectangle Height="1" Fill="#D9DEDB"/>
+
+
+                    <!-- NOM ET PRENOM -->
+
+                    <Grid ColumnSpacing="15">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Spacing="5">
+
+                            <TextBox x:Name="txtNom"
+                                     Header="Nom"
+                                     PlaceholderText="Nom de famille"/>
+
+                            <TextBlock x:Name="tbErreurNom"
+                                       Foreground="#B91C1C"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="5">
+
+                            <TextBox x:Name="txtPrenom"
+                                     Header="Prénom"
+                                     PlaceholderText="Prénom"/>
+
+                            <TextBlock x:Name="tbErreurPrenom"
+                                       Foreground="#B91C1C"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+
+                    <!-- ADRESSE -->
+
+                    <StackPanel Spacing="5">
+
+                        <TextBox x:Name="txtAdresse"
+                                 Header="Adresse"
+                                 PlaceholderText="Adresse complète"/>
+
+                        <TextBlock x:Name="tbErreurAdresse"
+                                   Foreground="#B91C1C"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+
+                    <!-- DATE DE NAISSANCE -->
+
+                    <StackPanel Spacing="5">
+
+                        <TextBox x:Name="txtDateNaissance"
+                                 Header="Date de naissance"
+                                 PlaceholderText="AAAA-MM-JJ"/>
+
+                        <TextBlock x:Name="tbErreurDateNaissance"
+                                   Foreground="#B91C1C"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"/>
+
+                        <TextBlock
+                            Text="L'adhérent doit être âgé d'au moins 18 ans."
+                            FontSize="12"
+                            Foreground="#64746C"/>
+
+                    </StackPanel>
+
+
+                    <!-- INFORMATION SUR LES DECLENCHEURS -->
+
+                    <Border Background="#EFF3F1"
+                            CornerRadius="6"
+                            Padding="12">
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="10">
+
+                            <SymbolIcon Symbol="Important"
+                                        Foreground="#166534"/>
+
+                            <TextBlock
+                                Text="Le numéro d'identification et l'âge seront générés automatiquement lors de l'enregistrement."
+                                Foreground="#166534"
+                                TextWrapping="Wrap"
+                                MaxWidth="400"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <Rectangle Height="1" Fill="#D9DEDB"/>
+
+
+                    <!-- BOUTONS -->
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Spacing="10">
+
+                        <Button x:Name="btnAnnuler"
+                                Content="Annuler"
+                                Padding="15,10"
+                                Click="btnAnnuler_Click"/>
+
+                        <Button x:Name="btnAjouter"
+                                Content="Ajouter l'adhérent"
+                                Background="#166534"
+                                Foreground="White"
+                                CornerRadius="6"
+                                Padding="15,10"
+                                Click="btnAjouter_Click"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
 </Page>

@@ -1,14 +1,48 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Page
+<ContentDialog
     x:Class="Projet_final.Dialogs.ConnexionAdherentDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Projet_final.Dialogs"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    Title="Connexion adhérent"
+    PrimaryButtonText="Se connecter"
+    CloseButtonText="Annuler"
+    DefaultButton="Primary"
+    PrimaryButtonClick="cdConnexionAdherent_PrimaryButtonClick"
+    RequestedTheme="Light">
 
-    <Grid>
+    <ContentDialog.PrimaryButtonStyle>
+        <Style TargetType="Button"
+               BasedOn="{StaticResource AccentButtonStyle}">
+            <Setter Property="Background" Value="#166534"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </ContentDialog.PrimaryButtonStyle>
 
-    </Grid>
-</Page>
+    <StackPanel Spacing="15">
+
+        <TextBlock
+            Text="Identifiez-vous pour participer aux activités du centre."
+            Foreground="#64746C"
+            TextWrapping="Wrap"/>
+
+        <StackPanel Spacing="5">
+
+            <TextBox x:Name="txtNumeroAdherent"
+                     Header="Numéro d'identification"
+                     PlaceholderText="AT-2003-152"/>
+
+            <TextBlock x:Name="tbErreurNumeroAdherent"
+                       Foreground="#B91C1C"
+                       FontSize="12"
+                       TextWrapping="Wrap"/>
+
+        </StackPanel>
+
+        <TextBlock
+            Text="Entrez le numéro qui vous a été attribué lors de votre inscription."
+            Foreground="#64746C"
+            FontSize="12"
+            TextWrapping="Wrap"/>
+
+    </StackPanel>
+
+</ContentDialog>

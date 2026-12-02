@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Projet_final.Models
 {
-    internal class Adherent
+    public class Adherent
     {
         public string Numero_Adherent { get; set; }
         public string Nom { get; set; }
