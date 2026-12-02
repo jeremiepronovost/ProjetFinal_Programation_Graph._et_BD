@@ -174,7 +174,7 @@
                     Content="Mes inscriptions"
                     Icon="Calendar"
                     Tag="mesInscriptions"
-                    Visibility="Collapsed"/>
+                    Visibility="Visible"/>
 
 
                 <!-- MENU ADMINISTRATEUR -->
