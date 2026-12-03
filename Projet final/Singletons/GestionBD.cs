@@ -1,11 +1,12 @@
 ﻿using Microsoft.WindowsAppSDK.Runtime.Packages;
+using MySql.Data.MySqlClient;
 using Projet_final.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Data;
 using System.Text;
-using MySql.Data.MySqlClient;
 
 namespace Projet_final.Singletons
 {
@@ -19,6 +20,7 @@ namespace Projet_final.Singletons
         public ObservableCollection<Administrateur> listeAdministrateurs;
         public ObservableCollection<Adherent> listeAdherents;
         public ObservableCollection<Activite> listeActivites;
+        public ObservableCollection<SeanceActivite> listeInscriptionsSeancesAdherent;
 
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -31,6 +33,7 @@ namespace Projet_final.Singletons
             listeAdministrateurs = new ObservableCollection<Administrateur>();
             listeAdherents = new ObservableCollection<Adherent>();
             listeActivites = new ObservableCollection<Activite>();
+            listeInscriptionsSeancesAdherent = new ObservableCollection<SeanceActivite>();
         }
 
         string connectionString = "Server=cours.cegep3r.info;Database=a2026_420335-345ri_eq24;Uid=2394245;Pwd=2394245;";
@@ -49,8 +52,11 @@ namespace Projet_final.Singletons
 
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
+
+
             commande.Connection = con;
-            commande.CommandText = "SELECT a.id_activite, a.nom_activite, a.cout_organisation, a.prix_vente, a.id_categorie, a.url_img_activite, c.nom_categorie, ROUND(AVG(i.note_appreciation), 2) AS moyenne_notes FROM activite a INNER JOIN categorie c ON a.id_categorie = c.id_categorie LEFT JOIN seance s ON a.id_activite = s.id_activite LEFT JOIN inscription i ON s.id_seance = i.id_seance GROUP BY a.id_activite, c.nom_categorie;";
+            commande.CommandType = CommandType.StoredProcedure;
+            commande.CommandText = "liste_activites_note_moyenne";
             con.Open();
             using var r = commande.ExecuteReader();
             listeActivites.Clear();
@@ -243,6 +249,42 @@ namespace Projet_final.Singletons
                 };
 
                 listeInscriptions.Add(i);
+            }
+        }
+
+        public void chargerListeInscriptionsAdherent(string numeroAdherent)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            
+            commande.CommandType = CommandType.StoredProcedure;
+            commande.CommandText = "Affiche_seance_adherent";
+
+            commande.Parameters.AddWithValue("@numero", numeroAdherent);
+
+            con.Open();
+            using var r = commande.ExecuteReader();
+
+            listeInscriptions.Clear();
+
+            while (r.Read())
+            {
+                SeanceActivite i = new SeanceActivite
+                {
+                    NomActivite = r.GetString("nom_activite"),
+                    DateSeance = r.GetDateTime("date_seance"),
+                    HeureDebut = TimeOnly.FromTimeSpan(r.GetTimeSpan("heure_debut")),
+                    HeureFin = TimeOnly.FromTimeSpan(r.GetTimeSpan("heure_fin")),
+                    PlacesMax = r.GetInt32("places_max"),
+                    PlacesOccupees = r.GetInt32("places_occupees"),
+                    PrixVente = r.GetDouble("prix_vente"),
+                    UrlImgActivite = r.GetString("url_img_activite"),
+                    NomCategorie = r.GetString("nom_categorie"),
+                    NoteMoyenne = r.GetDouble("moyenne_notes")
+                };
+
+                listeInscriptionsSeancesAdherent.Add(i);
             }
         }
 

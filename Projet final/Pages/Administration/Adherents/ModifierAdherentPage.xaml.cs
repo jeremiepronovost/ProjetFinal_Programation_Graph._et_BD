@@ -5,6 +5,7 @@ using Projet_final.Models;
 using Projet_final.Singletons;
 using Projet_final.Pages.Public;
 using System;
+using AdherentModele = Projet_final.Models.Adherent;
 using System.Text.RegularExpressions;
 
 namespace Projet_final.Pages.Administration.Adherents
@@ -14,7 +15,7 @@ namespace Projet_final.Pages.Administration.Adherents
         private GestionBD gestionBD = GestionBD.GetInstance();
         private GestionSession session = GestionSession.getInstance();
 
-        private Adherent adherentAModifier;
+        private AdherentModele adherentAModifier;
         private DateTime dateNaissance;
 
         public ModifierAdherentPage()
@@ -34,7 +35,7 @@ namespace Projet_final.Pages.Administration.Adherents
                 return;
             }
 
-            adherentAModifier = e.Parameter as Adherent;
+            adherentAModifier = e.Parameter as AdherentModele;
 
             if (adherentAModifier != null)
             {
@@ -182,7 +183,7 @@ namespace Projet_final.Pages.Administration.Adherents
             // Création d'un objet contenant les nouvelles informations.
             // Le numéro d'identification initial est conservé.
 
-            Adherent a = new Adherent
+            AdherentModele a = new AdherentModele
             {
                 Numero_Adherent = adherentAModifier.Numero_Adherent,
                 Nom = txtNom.Text.Trim(),

@@ -5,6 +5,12 @@
     <None Update="App.xaml">
       <SubType>Designer</SubType>
     </None>
+    <Page Update="Pages\Adherent\MesInscriptionsPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Pages\Connexion\ConnexionAdherentPage.xaml">
+      <SubType>Designer</SubType>
+    </Page>
     <Page Update="Pages\Administration\Statistiques\StatistiquesPage.xaml">
       <SubType>Designer</SubType>
     </Page>

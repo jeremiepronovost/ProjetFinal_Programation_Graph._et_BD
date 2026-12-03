@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Projet_final.Pages.Adherent.MesInscriptionsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:Projet_final.Models"
+    xmlns:local="using:Projet_final.Pages.Adherent"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="#F5F7F5">
+
+    <Grid Padding="35,30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- EN-TÊTE -->
+        <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,25">
+
+            <TextBlock
+                Text="Mes inscriptions"
+                FontSize="32"
+                FontWeight="Bold"
+                Foreground="#17211D"/>
+
+            <TextBlock
+                Text="Retrouvez toutes les activités auxquelles vous êtes inscrit."
+                FontSize="15"
+                Foreground="#748078"/>
+
+        </StackPanel>
+
+        <!-- LISTE DES INSCRIPTIONS -->
+        <ListView
+            Grid.Row="1"
+            x:Name="LvListeDeSeance"
+            SelectionMode="None"
+            IsItemClickEnabled="False"
+            Background="Transparent"
+            BorderThickness="0"
+            Padding="0">
+
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <ItemsStackPanel/>
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Margin" Value="0,0,0,16"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:SeanceActivite">
+
+                    <Border
+                        Background="White"
+                        CornerRadius="14"
+                        Padding="16"
+                        BorderBrush="#E5EAE5"
+                        BorderThickness="1">
+
+                        <Grid ColumnSpacing="20">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="190"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- IMAGE -->
+                            <Border
+                                Grid.Column="0"
+                                CornerRadius="10"
+                                
+                                Height="160"
+                                VerticalAlignment="Center">
+
+                                <Image
+                                    Source="{x:Bind UrlImgActivite}"
+                                    Stretch="UniformToFill"/>
+
+                            </Border>
+
+                            <!-- INFORMATIONS -->
+                            <StackPanel
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Spacing="9">
+
+                                <TextBlock
+                                    Text="{x:Bind NomActivite}"
+                                    FontSize="22"
+                                    FontWeight="Bold"
+                                    Foreground="#17211D"/>
+
+                                <Border
+                                    Background="#E9F7EF"
+                                    CornerRadius="6"
+                                    Padding="9,4"
+                                    HorizontalAlignment="Left">
+
+                                    <TextBlock
+                                        Text="{x:Bind NomCategorie}"
+                                        Foreground="#237A4B"
+                                        FontSize="12"
+                                        FontWeight="SemiBold"/>
+
+                                </Border>
+
+                                <!-- DATE ET HEURES -->
+                                <StackPanel
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+
+                                    <TextBlock
+                                        Text="📅"
+                                        FontSize="14"/>
+
+                                    <TextBlock
+                                        Text="{x:Bind DateAffichee}"
+                                        Foreground="#46534B"
+                                        FontSize="14"/>
+
+                                </StackPanel>
+
+                                <StackPanel
+                                    Orientation="Horizontal"
+                                    Spacing="8">
+
+                                    <TextBlock
+                                        Text="🕒"
+                                        FontSize="14"/>
+
+                                    <TextBlock
+                                        Text="{x:Bind HeureDebutAffichee}"
+                                        Foreground="#46534B"
+                                        FontSize="14"/>
+
+                                    <TextBlock
+                                        Text="→"
+                                        Foreground="#89948D"/>
+
+                                    <TextBlock
+                                        Text="{x:Bind HeureFinAffichee}"
+                                        Foreground="#46534B"
+                                        FontSize="14"/>
+
+                                </StackPanel>
+
+                                <!-- PLACES -->
+                                <StackPanel
+                                    Orientation="Horizontal"
+                                    Spacing="18">
+
+                                    <StackPanel Spacing="2">
+                                        <TextBlock
+                                            Text="Places totales"
+                                            FontSize="11"
+                                            Foreground="#89948D"/>
+
+                                        <TextBlock
+                                            Text="{x:Bind PlacesMax}"
+                                            FontWeight="SemiBold"
+                                            Foreground="#17211D"/>
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="2">
+                                        <TextBlock
+                                            Text="Places occupées"
+                                            FontSize="11"
+                                            Foreground="#89948D"/>
+
+                                        <TextBlock
+                                            Text="{x:Bind PlacesOccupees}"
+                                            FontWeight="SemiBold"
+                                            Foreground="#17211D"/>
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="2">
+                                        <TextBlock
+                                            Text="Places disponibles"
+                                            FontSize="11"
+                                            Foreground="#89948D"/>
+
+                                        <TextBlock
+                                            Text="{x:Bind PlacesDisponibles}"
+                                            FontWeight="SemiBold"
+                                            Foreground="#237A4B"/>
+                                    </StackPanel>
+
+                                </StackPanel>
+
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal"
+            Spacing="6">
+
+                                <FontIcon Glyph="&#xE735;"
+              FontSize="15"
+              Foreground="#E5A000"/>
+
+                                <TextBlock
+        Text="{x:Bind NoteMoyenne}"
+        FontSize="14"
+        FontWeight="SemiBold"
+        Foreground="#37443C"
+        VerticalAlignment="Center"/>
+
+                                <TextBlock
+        Text="Note moyenne"
+        FontSize="12"
+        Foreground="#87938B"
+        VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- PRIX ET DÉSINSCRIPTION -->
+                            <StackPanel
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Right"
+                                Spacing="14">
+
+                                <StackPanel Spacing="2">
+                                    <TextBlock
+                                        Text="Prix"
+                                        FontSize="12"
+                                        Foreground="#89948D"
+                                        HorizontalAlignment="Right"/>
+
+                                    <TextBlock
+                                        Text="{x:Bind PrixVente}"
+                                        FontSize="23"
+                                        FontWeight="Bold"
+                                        Foreground="#237A4B"
+                                        HorizontalAlignment="Right"/>
+                                </StackPanel>
+
+                                <Button
+                                    x:Name="btnDesinscription"
+                                    Content="Se désinscrire"
+                                    Click="btnDesinscription_Click"
+                                    Background="#FFF1F0"
+                                    Foreground="#C0392B"
+                                    BorderBrush="#F5D2CE"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="14,9"
+                                    FontWeight="SemiBold"/>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+
+    </Grid>
+</Page>

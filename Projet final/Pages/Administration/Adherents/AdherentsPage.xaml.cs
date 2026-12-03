@@ -1,9 +1,10 @@
 
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Projet_final.Models;
+using AdherentModele = Projet_final.Models.Adherent;
 using Projet_final.Singletons;
 using Projet_final.Pages.Public;
+
 using System;
 using System.Collections.ObjectModel;
 
@@ -14,10 +15,10 @@ namespace Projet_final.Pages.Administration.Adherents
         private GestionBD gestionBD = GestionBD.GetInstance();
         private GestionSession session = GestionSession.getInstance();
 
-        private ObservableCollection<Adherent> adherentsAffiches =
-            new ObservableCollection<Adherent>();
+        private ObservableCollection<AdherentModele> adherentsAffiches =
+            new ObservableCollection<AdherentModele>();
 
-        public ObservableCollection<Adherent> AdherentsAffiches
+        public ObservableCollection<AdherentModele> AdherentsAffiches
             => adherentsAffiches;
 
 
@@ -34,11 +35,11 @@ namespace Projet_final.Pages.Administration.Adherents
         {
             // Seul un administrateur peut accéder à cette page.
 
-            if (!session.EstAdministrateur)
-            {
-                Frame.Navigate(typeof(CataloguePage));
-                return;
-            }
+            //if (!session.EstAdministrateur)
+            //{
+            //    Frame.Navigate(typeof(CataloguePage));
+            //    return;
+            //}
 
             try
             {
@@ -71,7 +72,7 @@ namespace Projet_final.Pages.Administration.Adherents
 
             recherche = recherche.Trim().ToLower();
 
-            foreach (Adherent adherent in gestionBD.listeAdherents)
+            foreach (AdherentModele adherent in gestionBD.listeAdherents)
             {
                 string nomComplet =
                     adherent.Prenom + " " + adherent.Nom;
@@ -135,7 +136,7 @@ namespace Projet_final.Pages.Administration.Adherents
 
             Button bouton = sender as Button;
 
-            Adherent adherent = bouton.Tag as Adherent;
+            AdherentModele adherent = bouton.Tag as AdherentModele;
 
             if (adherent != null)
             {
@@ -156,7 +157,7 @@ namespace Projet_final.Pages.Administration.Adherents
 
             Button bouton = sender as Button;
 
-            Adherent adherent = bouton.Tag as Adherent;
+            AdherentModele adherent = bouton.Tag as AdherentModele;
 
             if (adherent != null)
             {

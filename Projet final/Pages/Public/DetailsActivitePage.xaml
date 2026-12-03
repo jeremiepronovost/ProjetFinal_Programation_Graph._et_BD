@@ -8,7 +8,8 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Background="#F8F9F8">
+    Background="#F8F9F8"
+    x:Name="PageRoot">
 
     <Grid Padding="22">
 
@@ -155,6 +156,7 @@
                                     Padding="18,8"
                                     VerticalAlignment="Center"
                                      Visibility="Collapsed"
+                                    
                                     />
 
                             <Button Grid.Column="3"
@@ -172,6 +174,7 @@
                                     />
 
                             <TextBlock Grid.Column="3"
+                                       x:Name="tbNonConnecte"
                                        Text="veuillez vous connecter pour vous inscrire"
                                        FontSize="20"
                                        Width="250"
@@ -180,6 +183,7 @@
                                         Foreground="#166534"
                                         HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
+                                       Visibility="{Binding ElementName=PageRoot, Path=VisibleSiNonConnecte}"
                                        />      
 
 

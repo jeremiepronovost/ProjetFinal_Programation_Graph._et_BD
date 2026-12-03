@@ -1,7 +1,5 @@
 ﻿using Projet_final.Models;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Projet_final.Singletons
 {
@@ -9,12 +7,13 @@ namespace Projet_final.Singletons
     {
         private static GestionSession instance = null;
 
-        // Appel du singleton gestion BD pour les connections
+        public event Action SessionChangee;
+
         private GestionBD gestionBD = GestionBD.GetInstance();
 
-        public Administrateur AdministrateurConnecte { get; set; }
+        public Administrateur AdministrateurConnecte { get; private set; }
 
-        public Adherent AdherentConnecte { get; set; }
+        public Adherent AdherentConnecte { get; private set; }
 
         public bool EstAdministrateur => AdministrateurConnecte != null;
         public bool EstAdherent => AdherentConnecte != null;
@@ -46,9 +45,14 @@ namespace Projet_final.Singletons
             AdministrateurConnecte =
                 gestionBD.rechercherAdministrateur(nomUtilisateur, motDePasse);
 
-            return AdministrateurConnecte != null;
-        }
+            if (AdministrateurConnecte != null)
+            {
+                SessionChangee?.Invoke();
+                return true;
+            }
 
+            return false;
+        }
 
         // connexion adherent
 
@@ -59,12 +63,16 @@ namespace Projet_final.Singletons
                 return false;
             }
 
-            AdherentConnecte =
-                gestionBD.rechercherAdherent(numeroAdherent);
+            AdherentConnecte = gestionBD.rechercherAdherent(numeroAdherent);
 
-            return AdherentConnecte != null;
+            if (AdherentConnecte != null)
+            {
+                SessionChangee?.Invoke();
+                return true;
+            }
+
+            return false;
         }
-
 
         // Déconnexion
 
@@ -72,6 +80,7 @@ namespace Projet_final.Singletons
         {
             AdministrateurConnecte = null;
             AdherentConnecte = null;
+            SessionChangee?.Invoke();
         }
     }
 }

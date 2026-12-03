@@ -1,9 +1,10 @@
-
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using MySqlX.XDevAPI;
+using Projet_final.Models;
+using Projet_final.Pages.Adherent;
 using Projet_final.Pages.Administration.Activites;
 using Projet_final.Pages.Administration.Adherents;
+using Projet_final.Pages.Connexion;
 using Projet_final.Pages.Public;
 using Projet_final.Singletons;
 using System.Threading.Tasks;
@@ -18,14 +19,14 @@ namespace Projet_final
         {
             this.InitializeComponent();
 
-            // Au démarrage, aucun utilisateur n'est connecté.
+            
+            session.SessionChangee += rafraichirMenu;
 
-            afficherMenuVisiteur();
+            // Affichage initial (aucun utilisateur connecté au démarrage).
+            rafraichirMenu();
 
             // Le catalogue est la page affichée par défaut.
-
             navView.SelectedItem = nviCatalogue;
-
             mainFrame.Navigate(typeof(CataloguePage));
         }
 
@@ -45,51 +46,66 @@ namespace Projet_final
             switch (item.Tag?.ToString())
             {
                 case "catalogue":
-
                     mainFrame.Navigate(typeof(CataloguePage));
-
                     break;
-
 
                 case "connexion":
-
-                    flyoutConnexion.ShowAt(btnConnexion);           // affiche le flyout de connexion A verifier avec les notes de cours
-
+                    // affiche le flyout de connexion A verifier avec les notes de cours
+                    flyoutConnexion.ShowAt(btnConnexion);
                     break;
 
+                case "deconnexion":
+                    deconnecter();
+                    break;
 
                 case "adherents":
                     if (session.EstAdministrateur)
                     {
                         mainFrame.Navigate(typeof(AdherentsPage));
                     }
-                   
-
                     break;
 
-
                 case "activites":
-
                     mainFrame.Navigate(typeof(ActivitesPage));
+                    break;
 
+                case "mesInscriptions":
+                    try { 
+                    string numeroAdherent = session.AdherentConnecte?.Numero_Adherent;
+                    GestionBD.GetInstance().chargerListeInscriptionsAdherent(numeroAdherent);
+                    } 
+                    catch (Exception e) { 
+                    tbErreur.Text = "Erreur lors du chargement des inscriptions : " + e.Message;
+                    }
+
+
+                    mainFrame.Navigate(typeof(MesInscriptionsPage));
                     break;
             }
         }
 
 
-        // AFFICHAGE DU MENU VISITEUR
+        // MISE À JOUR DU MENU SELON LA SESSION
 
-        private void afficherMenuVisiteur()
+        private void rafraichirMenu()
         {
-            tbUtilisateur.Text = "Se connecter";
+            bool estAdherent = session.EstAdherent;
+            bool estAdmin = session.EstAdministrateur;
+            bool estConnecte = session.EstConnecte;
 
-            nviConnexion.Visibility = Visibility.Visible;
+            
 
-            nviDeconnexion.Visibility = Visibility.Collapsed;
+            nviConnexion.Visibility =
+                estConnecte ? Visibility.Collapsed : Visibility.Visible;
 
-            nviMesInscriptions.Visibility = Visibility.Collapsed;
+            nviDeconnexion.Visibility =
+                estConnecte ? Visibility.Visible : Visibility.Collapsed;
 
-            afficherMenuAdministration(false);
+            nviMesInscriptions.Visibility =
+                estAdherent ? Visibility.Visible : Visibility.Collapsed;
+
+            afficherMenuAdherent(estAdherent);
+            afficherMenuAdministration(estAdmin);
         }
 
 
@@ -97,44 +113,41 @@ namespace Projet_final
 
         private void afficherMenuAdministration(bool afficher)
         {
-            Visibility visibilite;
-
-            if (afficher)
-            {
-                visibilite = Visibility.Visible;
-            }
-            else
-            {
-                visibilite = Visibility.Collapsed;
-            }
+            Visibility visibilite =
+                afficher ? Visibility.Visible : Visibility.Collapsed;
 
             nvihAdministration.Visibility = visibilite;
-
             nviAdherents.Visibility = visibilite;
-
             nviActivites.Visibility = visibilite;
-
             nviCategories.Visibility = visibilite;
-
             nviAdministrateurs.Visibility = visibilite;
-
             nviStatistiques.Visibility = visibilite;
-
             nviExportation.Visibility = visibilite;
+        }
+
+
+        // AFFICHAGE DES OPTIONS ADHÉRENT
+
+        private void afficherMenuAdherent(bool afficher)
+        {
+            Visibility visibilite =
+                afficher ? Visibility.Visible : Visibility.Collapsed;
+
+            Visibility visibiliteContraire =
+                afficher ? Visibility.Collapsed : Visibility.Visible;
+
+            mfiDeconnexionAdherent.Visibility = visibilite;
+            mfiConnexionAdherent.Visibility = visibiliteContraire;
         }
 
 
         // CONNEXION ADHERENT
 
-        private async void mfiConnexionAdherent_Click(
+        private void mfiConnexionAdherent_Click(
             object sender,
             RoutedEventArgs e)
         {
-            // À remplacer par la boîte de dialogue de connexion.
-
-            await afficherMessage(
-                "Connexion adhérent",
-                "La connexion adhérent sera disponible prochainement.");
+            mainFrame.Navigate(typeof(ConnexionAdherentPage));
         }
 
 
@@ -152,6 +165,22 @@ namespace Projet_final
         }
 
 
+        // DÉCONNEXION
+
+        private void mfiDeconnexionAdherent_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            deconnecter();
+        }
+
+        private void deconnecter()
+        {
+            session.Deconnecter();   // déclenche rafraichirMenu()
+            mainFrame.Navigate(typeof(CataloguePage));
+        }
+
+
         // AFFICHAGE D'UN MESSAGE
 
         private async Task afficherMessage(
@@ -161,11 +190,8 @@ namespace Projet_final
             ContentDialog dialogue = new ContentDialog();
 
             dialogue.Title = titre;
-
             dialogue.Content = message;
-
             dialogue.CloseButtonText = "Fermer";
-
             dialogue.XamlRoot = gridPrincipal.XamlRoot;
 
             await dialogue.ShowAsync();

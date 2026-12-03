@@ -2,6 +2,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Projet_final.Models;
+using AdherentModele = Projet_final.Models.Adherent;
 using Projet_final.Singletons;
 using Projet_final.Pages.Public;
 using System;
@@ -140,7 +141,7 @@ namespace Projet_final.Pages.Administration.Adherents
                 return;
             }
 
-            Adherent a = new Adherent
+            AdherentModele a = new AdherentModele
             {
                 Nom = txtNom.Text.Trim(),
                 Prenom = txtPrenom.Text.Trim(),

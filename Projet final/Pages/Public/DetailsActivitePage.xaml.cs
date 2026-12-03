@@ -31,10 +31,17 @@ namespace Projet_final.Pages.Public
 
         }
 
+        public bool EstConnecte => GestionSession.getInstance().AdherentConnecte != null;
+
+        public Visibility VisibleSiConnecte => EstConnecte ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility VisibleSiNonConnecte => EstConnecte ? Visibility.Collapsed : Visibility.Visible;
+
         private void btnInscription_Click(object sender, RoutedEventArgs e)
         {
 
         }
+
+        
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {

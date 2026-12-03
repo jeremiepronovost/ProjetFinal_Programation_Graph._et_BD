@@ -6,6 +6,8 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Projet_final.Models;
+using AdherentModele = Projet_final.Models.Adherent;
+
 using Projet_final.Pages.Public;
 using Projet_final.Singletons;
 using System;
@@ -30,7 +32,7 @@ namespace Projet_final.Pages.Administration.Adherents
         private GestionBD gestionBD = GestionBD.GetInstance();
         private GestionSession session = GestionSession.getInstance();
 
-        private Adherent adherent;
+        private AdherentModele adherent;
 
         private ObservableCollection<DetailInscription> inscriptionsAffichees =
             new ObservableCollection<DetailInscription>();
@@ -51,7 +53,7 @@ namespace Projet_final.Pages.Administration.Adherents
         {
             base.OnNavigatedTo(e);
 
-            adherent = e.Parameter as Adherent;
+            adherent = e.Parameter as AdherentModele;
         }
 
 

@@ -18,6 +18,7 @@
   <ItemGroup>
     <None Remove="Dialogs\ConnexionAdherentDialog.xaml" />
     <None Remove="Dialogs\ConnexionAdministrateurDialog.xaml" />
+    <None Remove="Pages\Adherent\MesInscriptionsPage.xaml" />
     <None Remove="Pages\Administration\Activites\ActivitesPage.xaml" />
     <None Remove="Pages\Administration\Activites\DetailsActivitePage.xaml" />
     <None Remove="Pages\Administration\Activites\ModifierActivitePage.xaml" />
@@ -33,6 +34,7 @@
     <None Remove="Pages\Administration\Seances\NouvelleSeancePage.xaml" />
     <None Remove="Pages\Administration\Statistiques\StatistiquesPage.xaml" />
     <None Remove="Pages\CataloguePage.xaml" />
+    <None Remove="Pages\Connexion\ConnexionAdherentPage.xaml" />
     <None Remove="Pages\Public\CataloguePage.xaml" />
     <None Remove="Pages\Public\DetailsActivitePage.xaml" />
   </ItemGroup>
@@ -75,6 +77,11 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Adherent\MesInscriptionsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\CataloguePage.xaml">
@@ -168,6 +175,11 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Dialogs\ConnexionAdministrateurDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Connexion\ConnexionAdherentPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

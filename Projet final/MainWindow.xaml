@@ -47,6 +47,12 @@
                            FontSize="20"
                            FontWeight="SemiBold"
                            VerticalAlignment="Center"/>
+                <TextBlock Text=""
+                           x:Name="tbErreur"
+           Foreground="White"
+           FontSize="20"
+           FontWeight="SemiBold"
+           VerticalAlignment="Center"/>
 
             </StackPanel>
 
@@ -84,6 +90,13 @@
                             Text="Connexion adhérent"
                             Icon="Contact"
                             Click="mfiConnexionAdherent_Click"/>
+                        
+                        <MenuFlyoutItem
+                            x:Name="mfiDeconnexionAdherent"
+                            Text="Deconnexion adhérent"
+                            Icon="Contact"
+                            Click="mfiDeconnexionAdherent_Click"
+                            Visibility="Collapsed"/>        
 
                         <MenuFlyoutItem
                             x:Name="mfiConnexionAdministrateur"
@@ -189,7 +202,7 @@
                     Content="Adhérents"
                     Icon="People"
                     Tag="adherents"
-                    Visibility="Collapsed"/>
+                    />
 
                 <NavigationViewItem
                     x:Name="nviActivites"
