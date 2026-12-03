@@ -535,5 +535,73 @@ namespace Projet_final.Singletons
             }
         }
 
+        // AJOUT D'UNE CATEGORIE
+        public void ajouterCategorie(Categorie c)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"INSERT INTO categorie (nom_categorie)
+                             VALUES (@nomCategorie)";
+
+            commande.Parameters.AddWithValue("@nomCategorie", c.NomCategorie);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+        // MODIFICATION D'UNE CATEGORIE
+        public void modifierCategorie(Categorie c)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"UPDATE categorie
+                             SET nom_categorie = @nomCategorie
+                             WHERE id_categorie = @idCategorie";
+
+            commande.Parameters.AddWithValue("@nomCategorie", c.NomCategorie);
+            commande.Parameters.AddWithValue("@idCategorie", c.IdCategorie);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+        // SUPPRESSION D'UNE CATEGORIE
+        public void supprimerCategorie(int idCategorie)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            // Vérification des activités associées à la catégorie.
+            commande.CommandText = @"SELECT COUNT(*) FROM activite
+                             WHERE id_categorie = @idCategorie";
+
+            commande.Parameters.AddWithValue("@idCategorie", idCategorie);
+
+            con.Open();
+
+            int nombreActivites = Convert.ToInt32(commande.ExecuteScalar());
+
+            if (nombreActivites > 0)
+            {
+                throw new Exception(
+                    "Impossible de supprimer cette catégorie : des activités y sont associées.");
+            }
+
+            commande.CommandText = @"DELETE FROM categorie
+                             WHERE id_categorie = @idCategorie";
+
+            if (commande.ExecuteNonQuery() == 0)
+            {
+                throw new Exception("Cette catégorie n'existe plus.");
+            }
+        }
     }
 }
