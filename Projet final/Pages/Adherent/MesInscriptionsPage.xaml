@@ -260,7 +260,8 @@
                                     BorderThickness="1"
                                     CornerRadius="8"
                                     Padding="14,9"
-                                    FontWeight="SemiBold"/>
+                                    FontWeight="SemiBold"
+                                    Tag="{x:Bind IdSeance}"/>
 
                             </StackPanel>
 

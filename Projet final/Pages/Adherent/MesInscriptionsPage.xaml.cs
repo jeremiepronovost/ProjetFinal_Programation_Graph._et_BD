@@ -5,6 +5,10 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using MySqlX.XDevAPI;
+using Projet_final.Models;
+using Projet_final.Pages.Public;
+using Projet_final.Singletons;
 using Projet_final.Singletons;
 using System;
 using System.Collections.Generic;
@@ -13,6 +17,7 @@ using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using AdherentModele = Projet_final.Models.Adherent;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -24,15 +29,23 @@ namespace Projet_final.Pages.Adherent
     /// </summary>
     public sealed partial class MesInscriptionsPage : Page
     {
+        private GestionBD gestionBD = GestionBD.GetInstance();
+        private GestionSession session = GestionSession.getInstance();
         public MesInscriptionsPage()
         {
             InitializeComponent();
+            GestionBD.GetInstance().chargerListeInscriptionsAdherent(GestionSession.getInstance().AdherentConnecte.Numero_Adherent);
             LvListeDeSeance.ItemsSource = GestionBD.GetInstance().listeInscriptionsSeancesAdherent;
         }
-
+        
         private void btnDesinscription_Click(object sender, RoutedEventArgs e)
         {
-
+            Button bouton = sender as Button;
+            int idSeance = (int)bouton.Tag;
+            AdherentModele adherentConnecte = GestionSession.getInstance().AdherentConnecte;
+            gestionBD.SupprimerInscription(adherentConnecte, idSeance);
+            GestionBD.GetInstance().chargerListeInscriptionsAdherent(GestionSession.getInstance().AdherentConnecte.Numero_Adherent);
+            LvListeDeSeance.ItemsSource = GestionBD.GetInstance().listeInscriptionsSeancesAdherent;
         }
     }
 }
