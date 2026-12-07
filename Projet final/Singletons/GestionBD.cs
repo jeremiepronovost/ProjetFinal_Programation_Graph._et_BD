@@ -739,10 +739,6 @@ namespace Projet_final.Singletons
             commande.ExecuteNonQuery();
         }
 
-            con.Open();
-            commande.ExecuteNonQuery();
-        }
-
         public void AjouterInscription(Adherent A, int idSeance)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
