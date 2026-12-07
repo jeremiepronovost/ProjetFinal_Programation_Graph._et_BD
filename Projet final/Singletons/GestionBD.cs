@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Data;
+using System.Threading.Tasks;
 using System.Text;
 
 namespace Projet_final.Singletons
@@ -740,6 +741,85 @@ namespace Projet_final.Singletons
             }
         }
 
+        // Supprimer une séance ne contenant aucune inscription. (debut de l'utilisation des procédures stockées)
+        public async Task supprimerSeance(int idSeance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
 
+            commande.Connection = con;
+            commande.CommandType = CommandType.StoredProcedure;
+            commande.CommandText = "p_supprimer_seance";
+
+            commande.Parameters.AddWithValue("pIdSeance", idSeance);
+
+            await con.OpenAsync();
+            await commande.ExecuteNonQueryAsync();
+        }
+
+        // Récupérer les adhérents inscrits à une séance ainsi que leurs notes.
+        public async Task<ObservableCollection<ParticipantSeance>>
+            rechercherParticipantsSeance(int idSeance)
+        {
+            ObservableCollection<ParticipantSeance> participants =
+                new ObservableCollection<ParticipantSeance>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandType = CommandType.StoredProcedure;
+            commande.CommandText = "p_participants_seance";
+
+            commande.Parameters.AddWithValue("pIdSeance", idSeance);
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                string numeroAdherent = r.GetString("numero_adherent");
+                string nom = r.GetString("nom");
+                string prenom = r.GetString("prenom");
+
+                // Vérifier si une note a été attribuée.
+                int? noteAppreciation = null;
+
+                if (!r.IsDBNull(r.GetOrdinal("note_appreciation")))
+                {
+                    noteAppreciation = r.GetInt32("note_appreciation");
+                }
+
+                ParticipantSeance participant = new ParticipantSeance
+                {
+                    NumeroAdherent = numeroAdherent,
+                    Nom = nom,
+                    Prenom = prenom,
+                    NoteAppreciation = noteAppreciation
+                };
+
+                participants.Add(participant);
+            }
+
+            return participants;
+        }
+
+        // Ajouter un nouvel administrateur.
+        public async Task ajouterAdministrateur(string nomUtilisateur, string motDePasse)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+            commande.CommandType = CommandType.StoredProcedure;
+            commande.CommandText = "p_ajout_administrateur";
+
+            commande.Parameters.AddWithValue("pNomUtilisateur", nomUtilisateur);
+            commande.Parameters.AddWithValue("pMotDePasse", motDePasse);
+
+            await con.OpenAsync();
+            await commande.ExecuteNonQueryAsync();
+        }
     }
 }

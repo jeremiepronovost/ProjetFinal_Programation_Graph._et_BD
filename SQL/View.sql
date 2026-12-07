@@ -10,8 +10,6 @@ FROM adherent
 GROUP BY adherent.numero_adherent;
 
 
-
-
 DROP VIEW IF EXISTS participant_nombre_seances_max;
 CREATE VIEW participant_nombre_seances_max
 AS
