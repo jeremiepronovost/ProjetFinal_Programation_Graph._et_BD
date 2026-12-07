@@ -266,7 +266,7 @@ namespace Projet_final.Singletons
             con.Open();
             using var r = commande.ExecuteReader();
 
-            listeInscriptions.Clear();
+            listeInscriptionsSeancesAdherent.Clear();
 
             while (r.Read())
             {

@@ -117,6 +117,30 @@
 
                                 </Border>
 
+                                <!-- NOTE MOYENNE -->
+                                <StackPanel
+    Orientation="Horizontal"
+    Spacing="6"
+    VerticalAlignment="Center">
+
+                                    <TextBlock
+        Text="★"
+        FontSize="18"
+        Foreground="#E5A000"/>
+
+                                    <TextBlock
+        Text="{x:Bind NoteMoyenne, Mode=OneWay}"
+        FontSize="15"
+        FontWeight="SemiBold"
+        Foreground="#17211D"/>
+
+                                    <TextBlock
+        Text="/ 5"
+        FontSize="13"
+        Foreground="#89948D"/>
+
+                                </StackPanel>
+
                                 <!-- DATE ET HEURES -->
                                 <StackPanel
                                     Orientation="Horizontal"
@@ -201,27 +225,8 @@
                                 </StackPanel>
 
                             </StackPanel>
-
-                            <StackPanel Orientation="Horizontal"
-            Spacing="6">
-
-                                <FontIcon Glyph="&#xE735;"
-              FontSize="15"
-              Foreground="#E5A000"/>
-
-                                <TextBlock
-        Text="{x:Bind NoteMoyenne}"
-        FontSize="14"
-        FontWeight="SemiBold"
-        Foreground="#37443C"
-        VerticalAlignment="Center"/>
-
-                                <TextBlock
-        Text="Note moyenne"
-        FontSize="12"
-        Foreground="#87938B"
-        VerticalAlignment="Center"/>
-                            </StackPanel>
+                            
+                            
 
                             <!-- PRIX ET DÉSINSCRIPTION -->
                             <StackPanel
