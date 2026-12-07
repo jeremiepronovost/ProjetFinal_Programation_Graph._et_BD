@@ -3,12 +3,186 @@
     x:Class="Projet_final.Pages.Administration.Seances.NouvelleSeancePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Projet_final.Pages.Administration.Seances"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    Background="#F8F9F8"
+    Loaded="pageNouvelleSeance_Loaded">
 
-    <Grid>
+    <ScrollViewer>
 
-    </Grid>
+        <StackPanel Padding="22" Spacing="15">
+
+            <!-- RETOUR A L'ACTIVITE -->
+
+            <Button x:Name="btnRetour"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Foreground="#166534"
+                    Click="btnRetour_Click">
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <SymbolIcon Symbol="Back"/>
+                    <TextBlock Text="Retour à l'activité"/>
+                </StackPanel>
+
+            </Button>
+
+            <TextBlock Text="Nouvelle séance"
+                       FontSize="30"
+                       FontWeight="SemiBold"
+                       Foreground="#17211D"/>
+
+            <TextBlock
+                Text="Planifiez une nouvelle séance pour cette activité."
+                Foreground="#64746C"
+                TextWrapping="Wrap"/>
+
+
+            <!-- FORMULAIRE -->
+
+            <Border Background="White"
+                    BorderBrush="#D9DEDB"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="25">
+
+                <StackPanel Spacing="15">
+
+                    <TextBlock Text="Informations sur la séance"
+                               FontSize="20"
+                               FontWeight="SemiBold"/>
+
+                    <Rectangle Height="1" Fill="#D9DEDB"/>
+
+
+                    <!-- ACTIVITE NON MODIFIABLE -->
+
+                    <TextBox x:Name="txtNomActivite"
+                             Header="Activité concernée"
+                             Background="#EFF3F1"
+                             IsReadOnly="True"/>
+
+
+                    <!-- DATE DE LA SEANCE -->
+
+                    <StackPanel Spacing="5">
+
+                        <TextBox x:Name="txtDateSeance"
+                                 Header="Date de la séance"
+                                 PlaceholderText="AAAA-MM-JJ"/>
+
+                        <TextBlock x:Name="tbErreurDateSeance"
+                                   Foreground="#B91C1C"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+
+                    <!-- HEURES DE DEBUT ET DE FIN -->
+
+                    <Grid ColumnSpacing="15">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Spacing="5">
+
+                            <TextBox x:Name="txtHeureDebut"
+                                     Header="Heure de début"
+                                     PlaceholderText="09:00"/>
+
+                            <TextBlock x:Name="tbErreurHeureDebut"
+                                       Foreground="#B91C1C"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="5">
+
+                            <TextBox x:Name="txtHeureFin"
+                                     Header="Heure de fin"
+                                     PlaceholderText="11:00"/>
+
+                            <TextBlock x:Name="tbErreurHeureFin"
+                                       Foreground="#B91C1C"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+
+                    <!-- NOMBRE MAXIMAL DE PLACES -->
+
+                    <StackPanel Spacing="5">
+
+                        <TextBox x:Name="txtPlacesMax"
+                                 Header="Nombre maximal de places"
+                                 PlaceholderText="Ex. : 20"/>
+
+                        <TextBlock x:Name="tbErreurPlacesMax"
+                                   Foreground="#B91C1C"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+
+                    <!-- INFORMATION SUR LES PLACES OCCUPEES -->
+
+                    <Border Background="#EFF3F1"
+                            CornerRadius="6"
+                            Padding="12">
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="10">
+
+                            <SymbolIcon Symbol="Important"
+                                        Foreground="#166534"/>
+
+                            <TextBlock
+                                Text="Le nombre de places occupées sera initialisé automatiquement à zéro."
+                                Foreground="#166534"
+                                TextWrapping="Wrap"
+                                MaxWidth="400"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <Rectangle Height="1" Fill="#D9DEDB"/>
+
+
+                    <!-- BOUTONS -->
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Spacing="10">
+
+                        <Button x:Name="btnAnnuler"
+                                Content="Annuler"
+                                Padding="15,10"
+                                Click="btnAnnuler_Click"/>
+
+                        <Button x:Name="btnAjouter"
+                                Content="Ajouter la séance"
+                                Background="#166534"
+                                Foreground="White"
+                                CornerRadius="6"
+                                Padding="15,10"
+                                Click="btnAjouter_Click"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
 </Page>

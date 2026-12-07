@@ -3,12 +3,393 @@
     x:Class="Projet_final.Pages.Administration.Activites.DetailsActivitePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Projet_final.Pages.Administration.Activites"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    xmlns:local="using:Projet_final.Models"
+    Background="#F8F9F8"
+    Loaded="pageDetailsActivite_Loaded">
 
-    <Grid>
+    <ScrollViewer>
 
-    </Grid>
+        <StackPanel Padding="22" Spacing="15">
+
+            <!-- RETOUR AUX ACTIVITES -->
+
+            <Button x:Name="btnRetour"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Foreground="#166534"
+                    Click="btnRetour_Click">
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <SymbolIcon Symbol="Back"/>
+                    <TextBlock Text="Retour aux activités"/>
+                </StackPanel>
+
+            </Button>
+
+            <TextBlock Text="Détails de l'activité"
+                       FontSize="30"
+                       FontWeight="SemiBold"
+                       Foreground="#17211D"/>
+
+            <!-- SUPPRESSION DE L'ACTIVITE -->
+
+            <Button x:Name="btnSupprimer"
+                    Background="#B91C1C"
+                    Foreground="White"
+                    HorizontalAlignment="Right"
+                    CornerRadius="6"
+                    Padding="15,10"
+                    Click="btnSupprimer_Click">     
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+
+                    <SymbolIcon Symbol="Delete"/>
+
+                    <TextBlock Text="Supprimer l'activité"/>
+
+                </StackPanel>
+
+            </Button>
+
+
+            <!-- INFORMATIONS DE L'ACTIVITE -->
+
+            <Border Background="White"
+                    BorderBrush="#D9DEDB"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="25">
+
+                <StackPanel Spacing="20">
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="15">
+
+                        <!-- Icône temporaire de l'activité -->
+
+                        <Border Width="100"
+                                Height="100"
+                                Background="#D9E8DF"
+                                CornerRadius="8">
+
+                            <Viewbox Width="45" Height="45">
+
+                                <SymbolIcon Symbol="Pictures"
+                                            Foreground="#166534"/>
+
+                            </Viewbox>
+
+                        </Border>
+
+                        <StackPanel VerticalAlignment="Center"
+                                    Spacing="5">
+
+                            <TextBlock x:Name="tbNomActivite"
+                                       FontSize="24"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock x:Name="tbNomCategorie"
+                                       Foreground="#64746C"/>
+
+                            <TextBlock x:Name="tbIdActivite"
+                                       FontSize="12"
+                                       Foreground="#64746C"/>
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                    <Rectangle Height="1" Fill="#D9DEDB"/>
+
+
+                    <!-- COUT ET PRIX DE VENTE -->
+
+                    <Grid ColumnSpacing="20">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Spacing="5">
+
+                            <TextBlock Text="Coût d'organisation"
+                                       Foreground="#64746C"/>
+
+                            <TextBlock x:Name="tbCoutOrganisation"
+                                       FontSize="24"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock Text="Par participant"
+                                       FontSize="12"
+                                       Foreground="#64746C"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="5">
+
+                            <TextBlock Text="Prix de vente"
+                                       Foreground="#64746C"/>
+
+                            <TextBlock x:Name="tbPrixVente"
+                                       FontSize="24"
+                                       FontWeight="SemiBold"
+                                       Foreground="#166534"/>
+
+                            <TextBlock Text="Par participant"
+                                       FontSize="12"
+                                       Foreground="#64746C"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                    <Rectangle Height="1" Fill="#D9DEDB"/>
+
+
+                    <!-- URL DE L'IMAGE -->
+
+                    <StackPanel Spacing="5">
+
+                        <TextBlock Text="URL de l'image"
+                                   Foreground="#64746C"/>
+
+                        <TextBlock x:Name="tbUrlImage"
+                                   TextWrapping="Wrap"
+                                   IsTextSelectionEnabled="True"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Border>
+
+
+            <!-- EN-TETE DES SEANCES -->
+
+            <Grid Margin="0,10,0,0">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Spacing="5">
+
+                    <TextBlock Text="Les séances"
+                               FontSize="22"
+                               FontWeight="SemiBold"/>
+
+                    <TextBlock x:Name="tbNombreSeances"
+                               Foreground="#64746C"/>
+
+                </StackPanel>
+
+                <Button x:Name="btnAjouterSeance"
+                        Grid.Column="1"
+                        Background="#166534"
+                        Foreground="White"
+                        Padding="15,10"
+                        CornerRadius="6"
+                        IsEnabled="False"
+                        Click="btnAjouterSeance_Click">
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="8">
+
+                        <SymbolIcon Symbol="Add"/>
+
+                        <TextBlock Text="Ajouter une séance"/>
+
+                    </StackPanel>
+
+                </Button>
+
+            </Grid>
+
+
+            <!-- LISTE DES SEANCES -->
+
+            <Border Background="White"
+                    BorderBrush="#D9DEDB"
+                    BorderThickness="1"
+                    CornerRadius="8">
+
+                <StackPanel>
+
+                    <!-- En-tête du tableau -->
+
+                    <Grid Background="#EFF3F1"
+                          Padding="15"
+                          ColumnSpacing="10">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="100"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Date et horaire"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="Occupées"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="Disponibles"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="3"
+                                   Text="Actions"
+                                   FontWeight="SemiBold"/>
+
+                    </Grid>
+
+
+                    <!-- Contenu du tableau -->
+
+                    <ItemsControl
+                        x:Name="icSeances"
+                        ItemsSource="{x:Bind SeancesAffichees, Mode=OneWay}">
+
+                        <ItemsControl.ItemTemplate>
+
+                            <DataTemplate x:DataType="local:Seance">
+
+                                <Border BorderBrush="#D9DEDB"
+                                        BorderThickness="0,0,0,1">
+
+                                    <Grid Padding="15"
+                                          ColumnSpacing="10">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="100"/>
+                                            <ColumnDefinition Width="100"/>
+                                        </Grid.ColumnDefinitions>
+
+
+                                        <!-- DATE ET HEURES -->
+
+                                        <StackPanel Spacing="5">
+
+                                            <TextBlock
+                                                Text="{x:Bind DateAffichee}"
+                                                FontWeight="SemiBold"/>
+
+                                            <StackPanel
+                                                Orientation="Horizontal"
+                                                Spacing="5">
+
+                                                <TextBlock
+                                                    Text="{x:Bind HeureDebutAffichee}"
+                                                    Foreground="#64746C"
+                                                    FontSize="12"/>
+
+                                                <TextBlock
+                                                    Text="-"
+                                                    Foreground="#64746C"/>
+
+                                                <TextBlock
+                                                    Text="{x:Bind HeureFinAffichee}"
+                                                    Foreground="#64746C"
+                                                    FontSize="12"/>
+
+                                            </StackPanel>
+
+                                        </StackPanel>
+
+
+                                        <!-- PLACES OCCUPEES -->
+
+                                        <StackPanel Grid.Column="1"
+                                                    Orientation="Horizontal"
+                                                    VerticalAlignment="Center">
+
+                                            <TextBlock
+                                                Text="{x:Bind PlacesOccupees}"/>
+
+                                            <TextBlock Text=" / "/>
+
+                                            <TextBlock
+                                                Text="{x:Bind PlacesMax}"/>
+
+                                        </StackPanel>
+
+
+                                        <!-- PLACES DISPONIBLES -->
+
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            Text="{x:Bind PlacesDisponibles}"
+                                            Foreground="#166534"
+                                            FontWeight="SemiBold"
+                                            VerticalAlignment="Center"/>
+
+
+                                        <!-- ACTIONS -->
+
+                                        <StackPanel Grid.Column="3"
+                                                    Orientation="Horizontal"
+                                                    Spacing="5">
+
+                                            <Button x:Name="btnDetailsSeance"
+                                                    Tag="{x:Bind}"
+                                                    Background="Transparent"
+                                                    BorderThickness="0"
+                                                    ToolTipService.ToolTip="Détails"
+                                                    Click="btnDetailsSeance_Click">
+
+                                                <SymbolIcon Symbol="View"
+                                                            Foreground="#166534"/>
+
+                                            </Button>
+
+                                            <Button x:Name="btnModifierSeance"
+                                                    Tag="{x:Bind}"
+                                                    Background="Transparent"
+                                                    BorderThickness="0"
+                                                    ToolTipService.ToolTip="Modifier"
+                                                    Click="btnModifierSeance_Click">
+
+                                                <SymbolIcon Symbol="Edit"
+                                                            Foreground="#166534"/>
+
+                                            </Button>
+
+                                        </StackPanel>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+
+                    <!-- MESSAGE EN L'ABSENCE DE SEANCE -->
+
+                    <TextBlock x:Name="tbAucuneSeance"
+                               Text="Aucune séance n'est prévue pour cette activité."
+                               Foreground="#64746C"
+                               HorizontalAlignment="Center"
+                               TextWrapping="Wrap"
+                               Margin="20"
+                               Visibility="Collapsed"/>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
 </Page>

@@ -655,5 +655,91 @@ namespace Projet_final.Singletons
             con.Open();
             commande.ExecuteNonQuery();
         }
+
+        // SUPPRESSION D'UNE ACTIVITE
+        public void supprimerActivite(int idActivite)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"DELETE FROM activite
+        WHERE id_activite = @idActivite
+        AND NOT EXISTS (
+            SELECT 1 FROM seance
+            WHERE id_activite = @idActivite
+        )";
+
+            commande.Parameters.AddWithValue("@idActivite", idActivite);
+
+            con.Open();
+
+            if (commande.ExecuteNonQuery() == 0)
+            {
+                throw new Exception(
+                    "Impossible de supprimer cette activité : " +
+                    "elle possède encore des séances ou n'existe plus.");
+            }
+        }
+
+        // AJOUT D'UNE SEANCE
+        public void ajouterSeance(Seance s)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"INSERT INTO seance
+        (date_seance, heure_debut, heure_fin,
+         places_max, places_occupees, id_activite)
+        VALUES
+        (@dateSeance, @heureDebut, @heureFin,
+         @placesMax, 0, @idActivite)";
+
+            commande.Parameters.AddWithValue("@dateSeance", s.DateSeance.Date);
+            commande.Parameters.AddWithValue("@heureDebut", s.HeureDebut.ToTimeSpan());
+            commande.Parameters.AddWithValue("@heureFin", s.HeureFin.ToTimeSpan());
+            commande.Parameters.AddWithValue("@placesMax", s.PlacesMax);
+            commande.Parameters.AddWithValue("@idActivite", s.IdActivite);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+        // MODIFICATION D'UNE SEANCE
+        public void modifierSeance(Seance s)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"UPDATE seance
+        SET date_seance = @dateSeance,
+            heure_debut = @heureDebut,
+            heure_fin = @heureFin,
+            places_max = @placesMax
+        WHERE id_seance = @idSeance
+        AND places_occupees <= @placesMax";
+
+            commande.Parameters.AddWithValue("@dateSeance", s.DateSeance.Date);
+            commande.Parameters.AddWithValue("@heureDebut", s.HeureDebut.ToTimeSpan());
+            commande.Parameters.AddWithValue("@heureFin", s.HeureFin.ToTimeSpan());
+            commande.Parameters.AddWithValue("@placesMax", s.PlacesMax);
+            commande.Parameters.AddWithValue("@idSeance", s.IdSeance);
+
+            con.Open();
+
+            if (commande.ExecuteNonQuery() == 0)
+            {
+                throw new Exception(
+                    "Modification impossible : vérifiez que la séance existe " +
+                    "et que sa capacité est suffisante.");
+            }
+        }
+
+
     }
 }
