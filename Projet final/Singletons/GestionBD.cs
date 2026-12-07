@@ -535,5 +535,125 @@ namespace Projet_final.Singletons
             }
         }
 
+        // AJOUT D'UNE CATEGORIE
+        public void ajouterCategorie(Categorie c)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"INSERT INTO categorie (nom_categorie)
+                             VALUES (@nomCategorie)";
+
+            commande.Parameters.AddWithValue("@nomCategorie", c.NomCategorie);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+        // MODIFICATION D'UNE CATEGORIE
+        public void modifierCategorie(Categorie c)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"UPDATE categorie
+                             SET nom_categorie = @nomCategorie
+                             WHERE id_categorie = @idCategorie";
+
+            commande.Parameters.AddWithValue("@nomCategorie", c.NomCategorie);
+            commande.Parameters.AddWithValue("@idCategorie", c.IdCategorie);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+        // SUPPRESSION D'UNE CATEGORIE
+        public void supprimerCategorie(int idCategorie)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            // Vérification des activités associées à la catégorie.
+            commande.CommandText = @"SELECT COUNT(*) FROM activite
+                             WHERE id_categorie = @idCategorie";
+
+            commande.Parameters.AddWithValue("@idCategorie", idCategorie);
+
+            con.Open();
+
+            int nombreActivites = Convert.ToInt32(commande.ExecuteScalar());
+
+            if (nombreActivites > 0)
+            {
+                throw new Exception(
+                    "Impossible de supprimer cette catégorie : des activités y sont associées.");
+            }
+
+            commande.CommandText = @"DELETE FROM categorie
+                             WHERE id_categorie = @idCategorie";
+
+            if (commande.ExecuteNonQuery() == 0)
+            {
+                throw new Exception("Cette catégorie n'existe plus.");
+            }
+        }
+
+        // AJOUT D'UNE ACTIVITE
+        public void ajouterActivite(Activite a)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"INSERT INTO activite
+        (nom_activite, cout_organisation, prix_vente,
+         id_categorie, url_img_activite)
+        VALUES
+        (@nomActivite, @coutOrganisation, @prixVente,
+         @idCategorie, @urlImgActivite)";
+
+            commande.Parameters.AddWithValue("@nomActivite", a.NomActivite);
+            commande.Parameters.AddWithValue("@coutOrganisation", a.CoutOrganisation);
+            commande.Parameters.AddWithValue("@prixVente", a.PrixVente);
+            commande.Parameters.AddWithValue("@idCategorie", a.IdCategorie);
+            commande.Parameters.AddWithValue("@urlImgActivite", a.UrlImgActivite);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+        // MODIFICATION D'UNE ACTIVITE
+        public void modifierActivite(Activite a)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"UPDATE activite
+        SET nom_activite = @nomActivite,
+            cout_organisation = @coutOrganisation,
+            prix_vente = @prixVente,
+            id_categorie = @idCategorie,
+            url_img_activite = @urlImgActivite
+        WHERE id_activite = @idActivite";
+
+            commande.Parameters.AddWithValue("@nomActivite", a.NomActivite);
+            commande.Parameters.AddWithValue("@coutOrganisation", a.CoutOrganisation);
+            commande.Parameters.AddWithValue("@prixVente", a.PrixVente);
+            commande.Parameters.AddWithValue("@idCategorie", a.IdCategorie);
+            commande.Parameters.AddWithValue("@urlImgActivite", a.UrlImgActivite);
+            commande.Parameters.AddWithValue("@idActivite", a.IdActivite);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
     }
 }

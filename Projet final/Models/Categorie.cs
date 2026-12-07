@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Projet_final.Models
 {
-    internal class Categorie
+    public class Categorie
     {
         public int IdCategorie { get; set; }
         public string NomCategorie { get; set; }

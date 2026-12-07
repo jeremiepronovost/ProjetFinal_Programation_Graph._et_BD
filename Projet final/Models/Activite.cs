@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Projet_final.Models
 {
-    internal class Activite
+    public class Activite
     {
 
         public int IdActivite { get; set; }
