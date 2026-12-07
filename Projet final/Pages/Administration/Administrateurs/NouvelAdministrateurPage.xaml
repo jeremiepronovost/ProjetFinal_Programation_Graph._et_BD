@@ -3,12 +3,149 @@
     x:Class="Projet_final.Pages.Administration.Administrateurs.NouvelAdministrateurPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Projet_final.Pages.Administration.Administrateurs"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    Background="#F8F9F8"
+    Loaded="pageNouvelAdministrateur_Loaded">
 
-    <Grid>
+    <ScrollViewer>
 
-    </Grid>
+        <StackPanel Padding="22" Spacing="15">
+
+            <!-- EN-TETE -->
+
+            <TextBlock Text="Nouvel administrateur"
+                       FontSize="30"
+                       FontWeight="SemiBold"
+                       Foreground="#17211D"/>
+
+            <TextBlock Text="Créez un nouveau compte administrateur du centre de loisirs."
+                       Foreground="#64746C"
+                       TextWrapping="Wrap"/>
+
+
+            <!-- FORMULAIRE -->
+
+            <Border Background="White"
+                    BorderBrush="#D9DEDB"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="25">
+
+                <StackPanel Spacing="15">
+
+                    <TextBlock Text="Informations du compte"
+                               FontSize="20"
+                               FontWeight="SemiBold"/>
+
+                    <Rectangle Height="1" Fill="#D9DEDB"/>
+
+
+                    <!-- NOM D'UTILISATEUR -->
+
+                    <StackPanel Spacing="5">
+
+                        <TextBox x:Name="txtNomUtilisateur"
+                                 Header="Nom d'utilisateur"
+                                 PlaceholderText="Entrez le nom d'utilisateur"/>
+
+                        <TextBlock x:Name="tbErreurNomUtilisateur"
+                                   Foreground="#B91C1C"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+
+                    <!-- MOT DE PASSE -->
+
+                    <StackPanel Spacing="5">
+
+                        <PasswordBox x:Name="pbMotDePasse"
+                                     Header="Mot de passe"
+                                     PlaceholderText="Entrez le mot de passe"/>
+
+                        <TextBlock x:Name="tbErreurMotDePasse"
+                                   Foreground="#B91C1C"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+
+                    <!-- CONFIRMATION DU MOT DE PASSE -->
+
+                    <StackPanel Spacing="5">
+
+                        <PasswordBox x:Name="pbConfirmation"
+                                     Header="Confirmation du mot de passe"
+                                     PlaceholderText="Confirmez le mot de passe"/>
+
+                        <TextBlock x:Name="tbErreurConfirmation"
+                                   Foreground="#B91C1C"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+
+                    <!-- INFORMATIONS SUR LES AUTORISATIONS -->
+
+                    <Border Background="#EFF3F1"
+                            CornerRadius="8"
+                            Padding="15">
+
+                        <StackPanel Spacing="8">
+
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="10">
+
+                                <SymbolIcon Symbol="Permissions"
+                                            Foreground="#166534"/>
+
+                                <TextBlock Text="Autorisations du compte"
+                                           FontWeight="SemiBold"
+                                           Foreground="#166534"/>
+
+                            </StackPanel>
+
+                            <TextBlock
+                                Text="Ce compte disposera des autorisations nécessaires pour gérer les adhérents, les activités, les catégories, les séances et les autres administrateurs."
+                                TextWrapping="Wrap"
+                                Foreground="#64746C"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <Rectangle Height="1" Fill="#D9DEDB"/>
+
+
+                    <!-- BOUTONS -->
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Spacing="10">
+
+                        <Button x:Name="btnAnnuler"
+                                Content="Annuler"
+                                Padding="15,10"
+                                Click="btnAnnuler_Click"/>
+
+                        <Button x:Name="btnAjouter"
+                                Content="Créer l'administrateur"
+                                Background="#166534"
+                                Foreground="White"
+                                CornerRadius="6"
+                                Padding="15,10"
+                                Click="btnAjouter_Click"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
 </Page>

@@ -4,6 +4,7 @@ using Projet_final.Models;
 using Projet_final.Pages.Adherent;
 using Projet_final.Pages.Administration.Activites;
 using Projet_final.Pages.Administration.Adherents;
+using Projet_final.Pages.Administration.Administrateurs;
 using Projet_final.Pages.Administration.Categories;
 using Projet_final.Pages.Connexion;
 using Projet_final.Pages.Public;
@@ -64,6 +65,14 @@ namespace Projet_final
                     {
                         mainFrame.Navigate(typeof(AdherentsPage));
                     }
+                    break;
+                case "administrateurs":
+
+                    if (session.EstAdministrateur)
+                    {
+                        mainFrame.Navigate(typeof(NouvelAdministrateurPage));
+                    }
+
                     break;
                 case "categories":
 
