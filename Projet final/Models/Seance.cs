@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Projet_final.Models
 {
-    internal class Seance
+    public class Seance
     {
 
         public int IdSeance { get; set; }
@@ -18,10 +18,10 @@ namespace Projet_final.Models
         public int IdActivite { get; set; }
 
         public int PlacesDisponibles => PlacesMax - PlacesOccupees;
-        public string DateAffichee => DateSeance.ToString("D");
+        public string DateAffichee => DateSeance.ToString("yyyy-MM-dd");
         public string DateAfficheeMois => DateSeance.ToString("MMMM");
-        public string HeureDebutAffichee => HeureDebut.ToString("HH\\:mm");
-        public string HeureFinAffichee => HeureFin.ToString("HH\\:mm");
+        public string HeureDebutAffichee => HeureDebut.ToString("HH:mm");
+        public string HeureFinAffichee => HeureFin.ToString("HH:mm");
 
 
     }

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Projet_final.Models
 {
-    internal class SeanceActivite
+    public class SeanceActivite
     {
         public int IdActivite { get; set; }
         public int IdSeance { get; set; }
