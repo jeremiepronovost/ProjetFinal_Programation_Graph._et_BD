@@ -117,27 +117,24 @@
 
                                 </Border>
 
-                                <!-- NOTE MOYENNE -->
-                                <StackPanel
-    Orientation="Horizontal"
-    Spacing="6"
-    VerticalAlignment="Center">
+                                
+                                
+                                <!-- MA NOTE -->
+                                <StackPanel Spacing="4">
 
                                     <TextBlock
-        Text="★"
-        FontSize="18"
-        Foreground="#E5A000"/>
-
-                                    <TextBlock
-        Text="{x:Bind NoteMoyenne, Mode=OneWay}"
-        FontSize="15"
-        FontWeight="SemiBold"
-        Foreground="#17211D"/>
-
-                                    <TextBlock
-        Text="/ 5"
-        FontSize="13"
+        Text="Ma note"
+        FontSize="11"
         Foreground="#89948D"/>
+
+                                    <RatingControl
+        x:Name="RatingSeance"
+        MaxRating="5"
+        Value="{x:Bind NoteAppreciation, Mode=OneWay}"
+        IsClearEnabled="True"
+        HorizontalAlignment="Left"
+        Tag="{x:Bind IdSeance}"
+        ValueChanged="RatingSeance_ValueChanged"/>
 
                                 </StackPanel>
 

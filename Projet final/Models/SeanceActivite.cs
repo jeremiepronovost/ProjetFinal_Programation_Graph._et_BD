@@ -17,7 +17,8 @@ namespace Projet_final.Models
         public double PrixVente { get; set; }
         public string UrlImgActivite { get; set; }
         public string NomCategorie { get; set; }
-        public double NoteMoyenne { get; set; }
+        
+        public double NoteAppreciation { get; set; } = -1;
 
 
         public int PlacesDisponibles => PlacesMax - PlacesOccupees;

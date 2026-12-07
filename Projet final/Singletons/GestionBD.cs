@@ -47,10 +47,10 @@ namespace Projet_final.Singletons
             return instance;
         }
 
-        private static double LireDouble(MySqlDataReader r, string colonne)
+        private static int LireInt(MySqlDataReader r, string colonne)
         {
             int i = r.GetOrdinal(colonne);
-            return r.IsDBNull(i) ? 0 : r.GetDouble(i);
+            return r.IsDBNull(i) ? -1 : r.GetInt32(i);
         }
 
         private static string LireString(MySqlDataReader r, string colonne)
@@ -298,7 +298,7 @@ namespace Projet_final.Singletons
                     PrixVente = r.GetDouble("prix_vente"),
                     UrlImgActivite = LireString(r, "url_img_activite"),
                     NomCategorie = LireString(r, "nom_categorie"),
-                    NoteMoyenne = LireDouble(r, "moyenne_notes")
+                    NoteAppreciation = LireInt(r, "note_appreciation")
                 };
 
                 listeInscriptionsSeancesAdherent.Add(i);
@@ -738,9 +738,7 @@ namespace Projet_final.Singletons
             commande.ExecuteNonQuery();
         }
 
-            con.Open();
-            commande.ExecuteNonQuery();
-        }
+            
 
         public void AjouterInscription(Adherent A, int idSeance)
         {
@@ -754,6 +752,22 @@ namespace Projet_final.Singletons
             con.Open();
             commande.ExecuteNonQuery();
         }
+
+        public void NouvelleNoteInscription(Adherent A, int idSeance, int note)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "UPDATE inscription SET note_appreciation=@note WHERE numero_adherent=@numeroAdherent AND id_seance=@idSeance";
+            commande.Parameters.AddWithValue("@numeroAdherent", A.Numero_Adherent);
+            commande.Parameters.AddWithValue("@idSeance", idSeance);
+            commande.Parameters.AddWithValue("@note", note);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+
 
         public bool EstInscrit(string numeroAdherent, int idSeance)
         {
