@@ -48,6 +48,18 @@ namespace Projet_final.Singletons
             return instance;
         }
 
+        private static double LireDouble(MySqlDataReader r, string colonne)
+        {
+            int i = r.GetOrdinal(colonne);
+            return r.IsDBNull(i) ? 0 : r.GetDouble(i);
+        }
+
+        private static string LireString(MySqlDataReader r, string colonne)
+        {
+            int i = r.GetOrdinal(colonne);
+            return r.IsDBNull(i) ? "" : r.GetString(i);
+        }
+
         public void chargerListeActivites()
         {
 
@@ -189,6 +201,9 @@ namespace Projet_final.Singletons
             }
         }
 
+
+
+
         public void chargerListeAdherents()
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -273,6 +288,8 @@ namespace Projet_final.Singletons
             {
                 SeanceActivite i = new SeanceActivite
                 {
+                    IdActivite = r.GetInt32("id_activite"),
+                    IdSeance = r.GetInt32("id_seance"),
                     NomActivite = r.GetString("nom_activite"),
                     DateSeance = r.GetDateTime("date_seance"),
                     HeureDebut = TimeOnly.FromTimeSpan(r.GetTimeSpan("heure_debut")),
@@ -280,9 +297,9 @@ namespace Projet_final.Singletons
                     PlacesMax = r.GetInt32("places_max"),
                     PlacesOccupees = r.GetInt32("places_occupees"),
                     PrixVente = r.GetDouble("prix_vente"),
-                    UrlImgActivite = r.GetString("url_img_activite"),
-                    NomCategorie = r.GetString("nom_categorie"),
-                    NoteMoyenne = r.GetDouble("moyenne_notes")
+                    UrlImgActivite = LireString(r, "url_img_activite"),
+                    NomCategorie = LireString(r, "nom_categorie"),
+                    NoteMoyenne = LireDouble(r, "moyenne_notes")
                 };
 
                 listeInscriptionsSeancesAdherent.Add(i);
@@ -657,6 +674,19 @@ namespace Projet_final.Singletons
             commande.ExecuteNonQuery();
         }
 
+        public void SupprimerInscription(Adherent A, int idSeance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "DELETE FROM inscription WHERE numero_adherent=@numeroAdherent AND id_seance=@idSeance";
+            commande.Parameters.AddWithValue("@numeroAdherent", A.Numero_Adherent);
+            commande.Parameters.AddWithValue("@idSeance", idSeance);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
         // SUPPRESSION D'UNE ACTIVITE
         public void supprimerActivite(int idActivite)
         {
@@ -707,6 +737,37 @@ namespace Projet_final.Singletons
 
             con.Open();
             commande.ExecuteNonQuery();
+        }
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+        public void AjouterInscription(Adherent A, int idSeance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "INSERT INTO inscription (numero_adherent, id_seance) VALUES (@numeroAdherent, @idSeance)";
+            commande.Parameters.AddWithValue("@numeroAdherent", A.Numero_Adherent);
+            commande.Parameters.AddWithValue("@idSeance", idSeance);
+
+            con.Open();
+            commande.ExecuteNonQuery();
+        }
+
+        public bool EstInscrit(string numeroAdherent, int idSeance)
+        {
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+            commande.Connection = con;
+            commande.CommandText = "SELECT COUNT(*) FROM inscription WHERE numero_adherent=@numeroAdherent AND id_seance=@idSeance";
+            commande.Parameters.AddWithValue("@numeroAdherent", numeroAdherent);
+            commande.Parameters.AddWithValue("@idSeance", idSeance);
+
+            con.Open();
+            int count = Convert.ToInt32(commande.ExecuteScalar());
+            return count > 0;
         }
 
         // MODIFICATION D'UNE SEANCE

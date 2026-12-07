@@ -61,6 +61,8 @@ VALUES
 ('2026-12-10', '16:00:00', '17:00:00', 15, 0, 10);
 
 
+
+
 INSERT INTO inscription (numero_adherent, id_seance, note_appreciation)
 VALUES
 -- Alexandre : 5 séances

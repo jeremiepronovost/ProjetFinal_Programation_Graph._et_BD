@@ -96,3 +96,16 @@ SELECT
 FROM nombre_participant_activite AS s
 GROUP BY
     MONTH(s.date_seance);
+
+
+-- Cette vue permet de récupérer le nombre total de participants distincts pour chaque activité.
+
+DROP VIEW IF EXISTS nombre_participant_total_activite;
+
+CREATE VIEW nombre_participant_total_activite
+AS
+SELECT a.id_activite, a.nom_activite, COUNT(DISTINCT i.numero_adherent) AS nombre_participants
+FROM activite a
+    LEFT JOIN seance s ON a.id_activite = s.id_activite
+    LEFT JOIN inscription i ON s.id_seance = i.id_seance
+GROUP BY a.id_activite, a.nom_activite;

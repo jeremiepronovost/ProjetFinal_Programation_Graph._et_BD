@@ -7,6 +7,7 @@ namespace Projet_final.Models
     public class SeanceActivite
     {
         public int IdActivite { get; set; }
+        public int IdSeance { get; set; }
         public string NomActivite { get; set; }
         public DateTime DateSeance { get; set; }
         public TimeOnly HeureDebut { get; set; }

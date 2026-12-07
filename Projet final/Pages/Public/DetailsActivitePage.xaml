@@ -62,7 +62,7 @@
             </ListView.ItemContainerStyle>
 
             <ListView.ItemTemplate>
-                <DataTemplate x:DataType="models:Seance">
+                <DataTemplate x:DataType="local:SeanceVue">
 
                     <Border Background="White"
                             BorderBrush="#D9DEDB"
@@ -86,12 +86,12 @@
         Height="64">
                                 <StackPanel VerticalAlignment="Center"
                 HorizontalAlignment="Center">
-                                    <TextBlock Text="{x:Bind DateSeance.Day}"
+                                    <TextBlock Text="{x:Bind Seance.DateSeance.Day}"
                    FontSize="22"
                    FontWeight="Bold"
                    Foreground="#166534"
                    HorizontalAlignment="Center"/>
-                                    <TextBlock Text="{x:Bind DateAfficheeMois}"
+                                    <TextBlock Text="{x:Bind Seance.DateAfficheeMois}"
                    FontSize="12"
                    Foreground="#166534"
                    HorizontalAlignment="Center"/>
@@ -102,7 +102,7 @@
                                         VerticalAlignment="Center"
                                         Spacing="4">
 
-                                <TextBlock Text="{x:Bind DateAffichee}"
+                                <TextBlock Text="{x:Bind Seance.DateAffichee}"
                                            FontSize="16"
                                            FontWeight="SemiBold"
                                            Foreground="#17211D"/>
@@ -111,11 +111,11 @@
                                     <FontIcon Glyph="&#xE121;"
                                               FontSize="14"
                                               Foreground="#64746C"/>
-                                    <TextBlock Text="{x:Bind HeureDebut}"
+                                    <TextBlock Text="{x:Bind Seance.HeureDebut}"
                                                Foreground="#64746C"/>
                                     <TextBlock Text="→"
                                                Foreground="#64746C"/>
-                                    <TextBlock Text="{x:Bind HeureFin}"
+                                    <TextBlock Text="{x:Bind Seance.HeureFin}"
                                                Foreground="#64746C"/>
                                 </StackPanel>
 
@@ -126,7 +126,7 @@
                                         HorizontalAlignment="Center"
                                         Spacing="2">
 
-                                <TextBlock Text="{x:Bind PlacesDisponibles}"
+                                <TextBlock Text="{x:Bind Seance.PlacesDisponibles}"
                                            FontSize="22"
                                            FontWeight="Bold"
                                            Foreground="#166534"
@@ -140,7 +140,7 @@
                                            Foreground="#64746C"
                                            HorizontalAlignment="Center">
                                     <Run Text="sur"/>
-                                    <Run Text="{x:Bind PlacesMax}"/>
+                                    <Run Text="{x:Bind Seance.PlacesMax}"/>
                                 </TextBlock>
 
                             </StackPanel>
@@ -155,13 +155,14 @@
                                     CornerRadius="6"
                                     Padding="18,8"
                                     VerticalAlignment="Center"
-                                     Visibility="Collapsed"
+                                    Visibility="{x:Bind VisibleInscription}"
+                                    Tag="{x:Bind Seance.IdSeance}"
                                     
                                     />
 
                             <Button Grid.Column="3"
                                     x:Name="btnDesinscription"
-                                    Content="Se desinscrire"
+                                    Content="Se désinscrire"
                                     Click="btnDesinscription_Click"
                                     Background="White"
                                     Foreground="#166534"
@@ -170,7 +171,8 @@
                                     Padding="18,8"
                                     VerticalAlignment="Center"
                                     BorderBrush="#166534"
-                                    Visibility="Collapsed"
+                                    Visibility="{x:Bind VisibleDesinscription}"
+                                    Tag="{x:Bind Seance.IdSeance}"
                                     />
 
                             <TextBlock Grid.Column="3"
@@ -183,8 +185,15 @@
                                         Foreground="#166534"
                                         HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
-                                       Visibility="{Binding ElementName=PageRoot, Path=VisibleSiNonConnecte}"
-                                       />      
+                                       Visibility="{x:Bind VisibleNonConnecte}"
+                                       />
+                            <TextBlock Grid.Column="3"
+           Text="Complet"
+           FontSize="18"
+           FontWeight="Bold"
+           Foreground="#B42318"
+           VerticalAlignment="Center"
+           Visibility="{x:Bind VisibleComplet}"/>
 
 
                         </Grid>
