@@ -878,5 +878,153 @@ namespace Projet_final.Singletons
             await con.OpenAsync();
             await commande.ExecuteNonQueryAsync();
         }
+
+        // RECUPERATION DES STATISTIQUES DU CENTRE
+        public async Task<Statistiques> chargerStatistiques()
+        {
+            Statistiques statistiques = new Statistiques();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            await con.OpenAsync();
+
+
+            // PARTICIPANTS AYANT LE PLUS DE SEANCES
+
+            commande.CommandText = @"SELECT *
+                             FROM participant_nombre_seances_max";
+
+            using (var r = await commande.ExecuteReaderAsync())
+            {
+                while (await r.ReadAsync())
+                {
+                    StatistiqueParticipant participant = new StatistiqueParticipant
+                    {
+                        NumeroAdherent = r.GetString("numero_adherent"),
+                        Nom = r.GetString("nom"),
+                        Prenom = r.GetString("prenom"),
+                        NombreSeances = r.GetInt32("nombre_seances")
+                    };
+
+                    statistiques.ParticipantsPlusActifs.Add(participant);
+                }
+            }
+
+
+            // PRIX MOYEN DES ACTIVITES PAR PARTICIPANT
+
+            commande.CommandText = @"SELECT *
+                             FROM prix_moyen_activite_participant
+                             ORDER BY nom, prenom";
+
+            using (var r = await commande.ExecuteReaderAsync())
+            {
+                while (await r.ReadAsync())
+                {
+                    StatistiqueParticipant participant = new StatistiqueParticipant
+                    {
+                        NumeroAdherent = r.GetString("numero_adherent"),
+                        Nom = r.GetString("nom"),
+                        Prenom = r.GetString("prenom"),
+                        PrixMoyen = r.GetDouble("prix_moyen")
+                    };
+
+                    statistiques.PrixMoyensParticipants.Add(participant);
+                }
+            }
+
+
+            // NOTES MOYENNES PAR ACTIVITE
+
+            commande.CommandText = @"SELECT *
+                             FROM note_activite
+                             ORDER BY nom_activite";
+
+            using (var r = await commande.ExecuteReaderAsync())
+            {
+                while (await r.ReadAsync())
+                {
+                    double? noteMoyenne = null;
+
+                    if (!r.IsDBNull(r.GetOrdinal("note_moyenne")))
+                    {
+                        noteMoyenne = r.GetDouble("note_moyenne");
+                    }
+
+                    StatistiqueActivite activite = new StatistiqueActivite
+                    {
+                        NomActivite = r.GetString("nom_activite"),
+                        NoteMoyenne = noteMoyenne
+                    };
+
+                    statistiques.NotesActivites.Add(activite);
+                }
+            }
+
+
+            // MOYENNE GENERALE DES NOTES
+
+            commande.CommandText = @"SELECT *
+                             FROM note_toutes_activites_moyenne";
+
+            using (var r = await commande.ExecuteReaderAsync())
+            {
+                if (await r.ReadAsync())
+                {
+                    if (!r.IsDBNull(r.GetOrdinal("note_moyenne")))
+                    {
+                        statistiques.NoteMoyenneGenerale =
+                            r.GetDouble("note_moyenne");
+                    }
+                }
+            }
+
+
+            // NOMBRE TOTAL DE PARTICIPANTS PAR ACTIVITE
+
+            commande.CommandText = @"SELECT *
+                             FROM nombre_participant_total_activite
+                             ORDER BY nombre_participants DESC";
+
+            using (var r = await commande.ExecuteReaderAsync())
+            {
+                while (await r.ReadAsync())
+                {
+                    StatistiqueActivite activite = new StatistiqueActivite
+                    {
+                        NomActivite = r.GetString("nom_activite"),
+                        NombreParticipants = r.GetInt32("nombre_participants")
+                    };
+
+                    statistiques.ParticipantsActivites.Add(activite);
+                }
+            }
+
+
+            // NOMBRE MOYEN DE PARTICIPANTS PAR MOIS
+
+            commande.CommandText = @"SELECT *
+                             FROM nombre_participant_moyen_activite_mois
+                             ORDER BY mois";
+
+            using (var r = await commande.ExecuteReaderAsync())
+            {
+                while (await r.ReadAsync())
+                {
+                    StatistiqueMois mois = new StatistiqueMois
+                    {
+                        Mois = r.GetInt32("mois"),
+                        MoyenneParticipants = r.GetDouble("moyenne_participants")
+                    };
+
+                    statistiques.ParticipantsMois.Add(mois);
+                }
+            }
+
+            return statistiques;
+        }
     }
 }

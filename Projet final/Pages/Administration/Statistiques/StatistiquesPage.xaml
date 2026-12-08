@@ -3,12 +3,353 @@
     x:Class="Projet_final.Pages.Administration.Statistiques.StatistiquesPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Projet_final.Pages.Administration.Statistiques"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    xmlns:local="using:Projet_final.Models"
+    Background="#F8F9F8"
+    Loaded="pageStatistiques_Loaded">
 
-    <Grid>
+    <ScrollViewer>
+        <StackPanel Padding="22" Spacing="20">
 
-    </Grid>
+            <!-- EN-TETE -->
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Spacing="5">
+                    <TextBlock Text="Statistiques du centre"
+                               FontSize="30"
+                               FontWeight="SemiBold"
+                               Foreground="#17211D"/>
+
+                    <TextBlock Text="Participation et appréciation des activités"
+                               Foreground="#64746C"/>
+                </StackPanel>
+
+                <Button x:Name="btnActualiser"
+                        Grid.Column="1"
+                        Background="#166534"
+                        Foreground="White"
+                        Click="btnActualiser_Click">
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <SymbolIcon Symbol="Refresh"/>
+                        <TextBlock Text="Actualiser"/>
+                    </StackPanel>
+
+                </Button>
+            </Grid>
+
+
+            <!-- INDICATEURS PRINCIPAUX -->
+
+            <Grid ColumnSpacing="15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- PARTICIPANTS LES PLUS ACTIFS -->
+
+                <Border Background="White"
+                        BorderBrush="#D9DEDB"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="Participants les plus actifs"
+                                   Foreground="#64746C"
+                                   TextWrapping="Wrap"/>
+
+                        <ItemsControl x:Name="icParticipantsPlusActifs">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:StatistiqueParticipant">
+
+                                    <StackPanel Spacing="5" Margin="0,0,0,10">
+
+                                        <TextBlock Text="{x:Bind NomComplet}"
+                                                   FontSize="22"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap"/>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="5">
+                                            <TextBlock Text="{x:Bind NombreSeances}"
+                                                       Foreground="#166534"/>
+
+                                            <TextBlock Text="séance(s)"
+                                                       Foreground="#166534"/>
+                                        </StackPanel>
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock x:Name="tbAucunParticipant"
+                                   Text="Aucune inscription"
+                                   Visibility="Collapsed"
+                                   Foreground="#64746C"/>
+
+                    </StackPanel>
+                </Border>
+
+
+                <!-- MOYENNE GENERALE -->
+
+                <Border Grid.Column="1"
+                        Background="White"
+                        BorderBrush="#D9DEDB"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="Appréciation générale"
+                                   Foreground="#64746C"/>
+
+                        <TextBlock x:Name="tbNoteMoyenneGenerale"
+                                   Text="—"
+                                   FontSize="32"
+                                   FontWeight="SemiBold"
+                                   Foreground="#166534"/>
+
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+
+            <!-- PRIX MOYEN PAR PARTICIPANT -->
+
+            <Border Background="White"
+                    BorderBrush="#D9DEDB"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+
+                <StackPanel Spacing="10">
+
+                    <TextBlock Text="Prix moyen des activités par participant"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"/>
+
+                    <Grid Background="#EFF3F1" Padding="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="120"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Numéro" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="Participant"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="Prix moyen"
+                                   FontWeight="SemiBold"/>
+                    </Grid>
+
+                    <ItemsControl x:Name="icPrixMoyensParticipants">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:StatistiqueParticipant">
+
+                                <Grid Padding="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="120"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="{x:Bind NumeroAdherent}"/>
+
+                                    <TextBlock Grid.Column="1"
+                                               Text="{x:Bind NomComplet}"/>
+
+                                    <TextBlock Grid.Column="2"
+                                               Text="{x:Bind PrixMoyenAffiche}"
+                                               Foreground="#166534"/>
+                                </Grid>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </StackPanel>
+            </Border>
+
+
+            <!-- NOTES MOYENNES PAR ACTIVITE -->
+
+            <Border Background="White"
+                    BorderBrush="#D9DEDB"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+
+                <StackPanel Spacing="10">
+
+                    <TextBlock Text="Notes moyennes par activité"
+                               FontSize="20"
+                               FontWeight="SemiBold"/>
+
+                    <Grid Background="#EFF3F1" Padding="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="150"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Activité" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="Appréciation"
+                                   FontWeight="SemiBold"/>
+                    </Grid>
+
+                    <ItemsControl x:Name="icNotesActivites">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:StatistiqueActivite">
+
+                                <Grid Padding="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="150"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="{x:Bind NomActivite}"/>
+
+                                    <TextBlock Grid.Column="1"
+                                               Text="{x:Bind NoteMoyenneAffichee}"
+                                               Foreground="#166534"/>
+                                </Grid>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </StackPanel>
+            </Border>
+
+
+            <!-- NOMBRE DE PARTICIPANTS PAR ACTIVITE -->
+
+            <Border Background="White"
+                    BorderBrush="#D9DEDB"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+
+                <StackPanel Spacing="10">
+
+                    <TextBlock Text="Nombre de participants par activité"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"/>
+
+                    <Grid Background="#EFF3F1" Padding="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="150"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Activité" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="Participants"
+                                   FontWeight="SemiBold"/>
+                    </Grid>
+
+                    <ItemsControl x:Name="icParticipantsActivites">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:StatistiqueActivite">
+
+                                <Grid Padding="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="150"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="{x:Bind NomActivite}"/>
+
+                                    <TextBlock Grid.Column="1"
+                                               Text="{x:Bind NombreParticipants}"
+                                               Foreground="#166534"/>
+                                </Grid>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </StackPanel>
+            </Border>
+
+
+            <!-- PARTICIPATION MOYENNE MENSUELLE -->
+
+            <Border Background="White"
+                    BorderBrush="#D9DEDB"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+
+                <StackPanel Spacing="10">
+
+                    <TextBlock Text="Participation moyenne mensuelle"
+                               FontSize="20"
+                               FontWeight="SemiBold"/>
+
+                    <Grid Background="#EFF3F1" Padding="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="150"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Mois" FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="Moyenne"
+                                   FontWeight="SemiBold"/>
+                    </Grid>
+
+                    <ItemsControl x:Name="icParticipantsMois">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:StatistiqueMois">
+
+                                <Grid Padding="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="150"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="{x:Bind Mois}"/>
+
+                                    <TextBlock Grid.Column="1"
+                                               Text="{x:Bind MoyenneAffichee}"
+                                               Foreground="#166534"/>
+                                </Grid>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </StackPanel>
+            </Border>
+
+
+            <!-- DERNIERE ACTUALISATION -->
+
+            <TextBlock x:Name="tbDerniereActualisation"
+                       Foreground="#64746C"
+                       HorizontalAlignment="Right"
+                       FontSize="12"/>
+
+        </StackPanel>
+    </ScrollViewer>
 </Page>

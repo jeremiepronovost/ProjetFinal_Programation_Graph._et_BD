@@ -6,6 +6,7 @@ using Projet_final.Pages.Administration.Activites;
 using Projet_final.Pages.Administration.Adherents;
 using Projet_final.Pages.Administration.Administrateurs;
 using Projet_final.Pages.Administration.Categories;
+using Projet_final.Pages.Administration.Statistiques;
 using Projet_final.Pages.Connexion;
 using Projet_final.Pages.Public;
 using Projet_final.Singletons;
@@ -85,6 +86,15 @@ namespace Projet_final
 
                 case "activites":
                     mainFrame.Navigate(typeof(ActivitesPage));
+                    break;
+
+                case "statistiques":
+
+                    if (session.EstAdministrateur)
+                    {
+                        mainFrame.Navigate(typeof(StatistiquesPage));
+                    }
+
                     break;
 
                 case "mesInscriptions":
