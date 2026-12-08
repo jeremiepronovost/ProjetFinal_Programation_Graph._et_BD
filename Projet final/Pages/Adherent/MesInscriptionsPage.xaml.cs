@@ -47,5 +47,20 @@ namespace Projet_final.Pages.Adherent
             GestionBD.GetInstance().chargerListeInscriptionsAdherent(GestionSession.getInstance().AdherentConnecte.Numero_Adherent);
             LvListeDeSeance.ItemsSource = GestionBD.GetInstance().listeInscriptionsSeancesAdherent;
         }
+
+        private  void RatingSeance_ValueChanged(RatingControl sender, object args)
+        {
+            // Ignore l'événement déclenché au chargement de la liste
+            if (sender.DataContext is not SeanceActivite seance) return;
+            if (sender.Value == seance.NoteAppreciation) return;
+
+            int idSeance = (int)sender.Tag;
+            int note = (int)sender.Value;   // -1 si la note est effacée
+            AdherentModele adherentConnecte = GestionSession.getInstance().AdherentConnecte;
+
+            gestionBD.NouvelleNoteInscription(adherentConnecte, idSeance, note);
+
+            seance.NoteAppreciation = sender.Value;
+        }
     }
 }
