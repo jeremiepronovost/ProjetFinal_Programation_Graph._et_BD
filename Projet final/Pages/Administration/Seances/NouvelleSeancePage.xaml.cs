@@ -26,6 +26,7 @@ namespace Projet_final.Pages.Administration.Seances
         public NouvelleSeancePage()
         {
             this.InitializeComponent();
+            dpDateSeance.MinYear = DateTime.Today;
         }
 
 
@@ -79,125 +80,68 @@ namespace Projet_final.Pages.Administration.Seances
 
             bool valide = true;
 
-
-            // DATE DE LA SEANCE
-
-            if (txtDateSeance.Text.Trim() == "")
+            // DATE
+            if (dpDateSeance.Date == null)
             {
-                tbErreurDateSeance.Text =
-                    "Veuillez entrer la date de la séance.";
-
+                tbErreurDateSeance.Text = "Veuillez entrer la date de la séance.";
                 valide = false;
             }
-            else if (!Regex.IsMatch(txtDateSeance.Text.Trim(),
-                @"^\d{4}-\d{2}-\d{2}$"))
+            else if (dpDateSeance.SelectedDate.Value.Date < DateTime.Today)
             {
-                tbErreurDateSeance.Text =
-                    "Format obligatoire : AAAA-MM-JJ.";
-
+                tbErreurDateSeance.Text = "La date de la séance ne peut pas être dans le passé.";
                 valide = false;
             }
-            else if (!DateTime.TryParse(
-                txtDateSeance.Text.Trim(), out dateSeance))
+            else
             {
-                tbErreurDateSeance.Text =
-                    "La date de la séance est invalide.";
-
-                valide = false;
+                dateSeance = dpDateSeance.SelectedDate.Value.Date;
             }
 
-
-            // HEURE DE DEBUT
-
-            if (txtHeureDebut.Text.Trim() == "")
+            // HEURE DE DÉBUT
+            if (tpHeureDebut.SelectedTime == null)
             {
-                tbErreurHeureDebut.Text =
-                    "Veuillez entrer l'heure de début.";
-
+                tbErreurHeureDebut.Text = "Veuillez entrer l'heure de début.";
                 valide = false;
             }
-            else if (!Regex.IsMatch(txtHeureDebut.Text.Trim(),
-                @"^([01]\d|2[0-3]):[0-5]\d$"))
+            else
             {
-                tbErreurHeureDebut.Text =
-                    "Format obligatoire : HH:mm (de 00:00 à 23:59).";
-
-                valide = false;
+                heureDebut = TimeOnly.FromTimeSpan(tpHeureDebut.SelectedTime.Value);
             }
-            else if (!TimeOnly.TryParse(
-                txtHeureDebut.Text.Trim(), out heureDebut))
-            {
-                tbErreurHeureDebut.Text =
-                    "L'heure de début est invalide.";
-
-                valide = false;
-            }
-
 
             // HEURE DE FIN
-
-            if (txtHeureFin.Text.Trim() == "")
+            if (tpHeureFin.SelectedTime == null)
             {
-                tbErreurHeureFin.Text =
-                    "Veuillez entrer l'heure de fin.";
-
+                tbErreurHeureFin.Text = "Veuillez entrer l'heure de fin.";
                 valide = false;
             }
-            else if (!Regex.IsMatch(txtHeureFin.Text.Trim(),
-                @"^([01]\d|2[0-3]):[0-5]\d$"))
+            else
             {
-                tbErreurHeureFin.Text =
-                    "Format obligatoire : HH:mm (de 00:00 à 23:59).";
-
-                valide = false;
-            }
-            else if (!TimeOnly.TryParse(
-                txtHeureFin.Text.Trim(), out heureFin))
-            {
-                tbErreurHeureFin.Text =
-                    "L'heure de fin est invalide.";
-
-                valide = false;
+                heureFin = TimeOnly.FromTimeSpan(tpHeureFin.SelectedTime.Value);
             }
 
-
-            // COMPARAISON DES HEURES
-
-            if (tbErreurHeureDebut.Text == "" &&
-                tbErreurHeureFin.Text == "")
+            // COMPARAISON (seulement si les deux sont valides)
+            if (tpHeureDebut.SelectedTime != null && tpHeureFin.SelectedTime != null)
             {
                 if (heureFin <= heureDebut)
                 {
-                    tbErreurHeureFin.Text =
-                        "L'heure de fin doit être supérieure à l'heure de début.";
-
+                    tbErreurHeureFin.Text = "L'heure de fin doit être supérieure à l'heure de début.";
                     valide = false;
                 }
             }
 
-
-            // NOMBRE MAXIMAL DE PLACES
-
+            // PLACES MAX
             if (txtPlacesMax.Text.Trim() == "")
             {
-                tbErreurPlacesMax.Text =
-                    "Veuillez entrer le nombre maximal de places.";
-
+                tbErreurPlacesMax.Text = "Veuillez entrer le nombre maximal de places.";
                 valide = false;
             }
-            else if (!int.TryParse(
-                txtPlacesMax.Text.Trim(), out placesMax))
+            else if (!int.TryParse(txtPlacesMax.Text.Trim(), out placesMax))
             {
-                tbErreurPlacesMax.Text =
-                    "Veuillez entrer un nombre entier.";
-
+                tbErreurPlacesMax.Text = "Veuillez entrer un nombre entier.";
                 valide = false;
             }
             else if (placesMax <= 0)
             {
-                tbErreurPlacesMax.Text =
-                    "Le nombre de places doit être supérieur à zéro.";
-
+                tbErreurPlacesMax.Text = "Le nombre de places doit être supérieur à zéro.";
                 valide = false;
             }
 

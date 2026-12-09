@@ -111,10 +111,15 @@
                     <!-- DATE DE NAISSANCE -->
 
                     <StackPanel Spacing="5">
-
-                        <TextBox x:Name="txtDateNaissance"
-                                 Header="Date de naissance"
-                                 PlaceholderText="AAAA-MM-JJ"/>
+                        
+                        <DatePicker x:Name="dpDateNaissance"
+                                    Header="Date de naissance"
+                                    HorizontalAlignment="Left"
+                                    Language="fr-CA"
+                                    DayFormat="{}{day.integer}"
+            MonthFormat="{}{month.full}"
+            YearFormat="{}{year.full}"
+                                    />
 
                         <TextBlock x:Name="tbErreurDateNaissance"
                                    Foreground="#B91C1C"

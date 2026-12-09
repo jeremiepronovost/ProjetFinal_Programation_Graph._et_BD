@@ -65,9 +65,13 @@
 
                     <StackPanel Spacing="5">
 
-                        <TextBox x:Name="txtDateSeance"
-                                 Header="Date de la séance"
-                                 PlaceholderText="AAAA-MM-JJ"/>
+                        
+                        
+                        <DatePicker x:Name="dpDateSeance"
+                                    Header="Date de la séance"
+                                    HorizontalAlignment="Left"
+                                    Language="fr-CA"
+                                    />
 
                         <TextBlock x:Name="tbErreurDateSeance"
                                    Foreground="#B91C1C"
@@ -88,9 +92,12 @@
 
                         <StackPanel Spacing="5">
 
-                            <TextBox x:Name="txtHeureDebut"
-                                     Header="Heure de début"
-                                     PlaceholderText="09:00"/>
+                            
+                            <TimePicker x:Name="tpHeureDebut"
+                                        Header="Heure de début"
+                                        HorizontalAlignment="Left"
+                                        Language="fr-CA"
+                                        />
 
                             <TextBlock x:Name="tbErreurHeureDebut"
                                        Foreground="#B91C1C"
@@ -101,9 +108,12 @@
 
                         <StackPanel Grid.Column="1" Spacing="5">
 
-                            <TextBox x:Name="txtHeureFin"
-                                     Header="Heure de fin"
-                                     PlaceholderText="11:00"/>
+                            
+                            <TimePicker x:Name="tpHeureFin"
+                                        Header="Heure de fin"
+                                        HorizontalAlignment="Left"
+                                        Language="fr-CA"
+                                        />
 
                             <TextBlock x:Name="tbErreurHeureFin"
                                        Foreground="#B91C1C"

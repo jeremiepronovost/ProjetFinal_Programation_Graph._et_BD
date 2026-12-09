@@ -15,11 +15,14 @@ namespace Projet_final.Pages.Administration.Adherents
         private GestionBD gestionBD = GestionBD.GetInstance();
         private GestionSession session = GestionSession.getInstance();
 
-        private DateTime dateNaissance;
+        
 
         public NouveauAdherentPage()
         {
+            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = "fr-CA";
             this.InitializeComponent();
+            dpDateNaissance.MaxYear = DateTime.Today.AddYears(-18);
+
         }
 
 
@@ -84,37 +87,14 @@ namespace Projet_final.Pages.Administration.Adherents
 
             // DATE DE NAISSANCE
 
-            if (txtDateNaissance.Text.Trim() == "")
+            if (dpDateNaissance == null)
             {
                 tbErreurDateNaissance.Text =
                     "Veuillez entrer la date de naissance.";
 
                 valide = false;
             }
-            else if (!Regex.IsMatch(txtDateNaissance.Text.Trim(),
-                @"^\d{4}-\d{2}-\d{2}$"))
-            {
-                tbErreurDateNaissance.Text =
-                    "Format obligatoire : AAAA-MM-JJ.";
-
-                valide = false;
-            }
-            else if (!DateTime.TryParse(
-                txtDateNaissance.Text.Trim(), out dateNaissance))
-            {
-                tbErreurDateNaissance.Text =
-                    "La date de naissance est invalide.";
-
-                valide = false;
-            }
-            else if (dateNaissance > DateTime.Today)
-            {
-                tbErreurDateNaissance.Text =
-                    "La date de naissance ne peut pas être dans le futur.";
-
-                valide = false;
-            }
-            else if (dateNaissance > DateTime.Today.AddYears(-18))
+            else if (dpDateNaissance.Date.DateTime > DateTime.Today.AddYears(-18))
             {
                 tbErreurDateNaissance.Text =
                     "L'adhérent doit avoir au moins 18 ans.";
@@ -146,7 +126,7 @@ namespace Projet_final.Pages.Administration.Adherents
                 Nom = txtNom.Text.Trim(),
                 Prenom = txtPrenom.Text.Trim(),
                 Adresse = txtAdresse.Text.Trim(),
-                Date_Naissance = dateNaissance
+                Date_Naissance = dpDateNaissance.Date.DateTime
             };
 
             ContentDialog dialogue = new ContentDialog();

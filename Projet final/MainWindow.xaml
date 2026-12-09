@@ -89,20 +89,23 @@
                             x:Name="mfiConnexionAdherent"
                             Text="Connexion adhérent"
                             Icon="Contact"
+                            Visibility="Visible"
                             Click="mfiConnexionAdherent_Click"/>
                         
+                        
                         <MenuFlyoutItem
-                            x:Name="mfiDeconnexionAdherent"
-                            Text="Deconnexion adhérent"
-                            Icon="Contact"
-                            Click="mfiDeconnexionAdherent_Click"
-                            Visibility="Collapsed"/>        
+    x:Name="mfiDeconnexion"
+    Text="Deconnexion"
+    Icon="Contact"
+    Click="mfiDeconnexion_Click"
+    Visibility="Collapsed"/>
 
                         <MenuFlyoutItem
                             x:Name="mfiConnexionAdministrateur"
                             Text="Connexion administrateur"
                             Icon="Permissions"
-                            Click="mfiConnexionAdministrateur_Click"/>
+                            Click="mfiConnexionAdministrateur_Click"
+                            Visibility="Visible"/>
 
                     </MenuFlyout>
 

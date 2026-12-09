@@ -141,10 +141,19 @@ namespace Projet_final
             nviDeconnexion.Visibility =
                 estConnecte ? Visibility.Visible : Visibility.Collapsed;
 
+            mfiDeconnexion.Visibility =
+                estConnecte ? Visibility.Visible : Visibility.Collapsed;
+
             nviMesInscriptions.Visibility =
                 estAdherent ? Visibility.Visible : Visibility.Collapsed;
 
-            afficherMenuAdherent(estAdherent);
+            mfiConnexionAdherent.Visibility = 
+                estConnecte ? Visibility.Collapsed : Visibility.Visible;
+
+            mfiConnexionAdministrateur.Visibility = 
+                estConnecte ? Visibility.Collapsed : Visibility.Visible;
+
+            
             afficherMenuAdministration(estAdmin);
         }
 
@@ -156,6 +165,8 @@ namespace Projet_final
             Visibility visibilite =
                 afficher ? Visibility.Visible : Visibility.Collapsed;
 
+            
+
             nvihAdministration.Visibility = visibilite;
             nviAdherents.Visibility = visibilite;
             nviActivites.Visibility = visibilite;
@@ -166,19 +177,7 @@ namespace Projet_final
         }
 
 
-        // AFFICHAGE DES OPTIONS ADHÉRENT
-
-        private void afficherMenuAdherent(bool afficher)
-        {
-            Visibility visibilite =
-                afficher ? Visibility.Visible : Visibility.Collapsed;
-
-            Visibility visibiliteContraire =
-                afficher ? Visibility.Collapsed : Visibility.Visible;
-
-            mfiDeconnexionAdherent.Visibility = visibilite;
-            mfiConnexionAdherent.Visibility = visibiliteContraire;
-        }
+        
 
 
         // CONNEXION ADHERENT
@@ -232,6 +231,13 @@ namespace Projet_final
             dialogue.XamlRoot = gridPrincipal.XamlRoot;
 
             await dialogue.ShowAsync();
+        }
+
+     
+
+        private void mfiDeconnexion_Click(object sender, RoutedEventArgs e)
+        {
+            deconnecter();
         }
     }
 }
