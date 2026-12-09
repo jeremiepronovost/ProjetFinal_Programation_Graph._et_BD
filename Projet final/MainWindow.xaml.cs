@@ -155,6 +155,24 @@ namespace Projet_final
 
             
             afficherMenuAdministration(estAdmin);
+
+            // AFFICHAGE DU NOM DE L'UTILISATEUR CONNECTE
+
+            if (estAdherent)
+            {
+                tbUtilisateur.Text =
+                    session.AdherentConnecte.Prenom + " " +
+                    session.AdherentConnecte.Nom;
+            }
+            else if (estAdmin)
+            {
+                tbUtilisateur.Text =
+                    session.AdministrateurConnecte.Nom_Utilisateur;
+            }
+            else
+            {
+                tbUtilisateur.Text = "Se connecter";
+            }
         }
 
 
@@ -174,6 +192,7 @@ namespace Projet_final
             nviAdministrateurs.Visibility = visibilite;
             nviStatistiques.Visibility = visibilite;
             nviExportation.Visibility = visibilite;
+
         }
 
 

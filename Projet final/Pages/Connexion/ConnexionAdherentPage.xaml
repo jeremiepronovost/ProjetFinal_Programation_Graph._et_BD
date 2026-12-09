@@ -52,7 +52,7 @@
                     <!-- Champ -->
                     <TextBox x:Name="txtNumeroAdherent"
                              Header="Numéro d'identification"
-                             PlaceholderText="Ex. : 123456"
+                             PlaceholderText="Ex. : AB-1234-567"
                              Padding="12,10"
                              CornerRadius="8"
                              FontSize="15"/>
