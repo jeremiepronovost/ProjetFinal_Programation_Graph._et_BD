@@ -349,9 +349,9 @@ namespace Projet_final.Singletons
 
             commande.Connection = con;
             commande.CommandText = @"SELECT id_administrateur, nom_utilisateur
-                             FROM administrateur
-                             WHERE nom_utilisateur = @nomUtilisateur
-                             AND BINARY mot_de_passe = @motDePasse";
+                         FROM administrateur
+                         WHERE nom_utilisateur = @nomUtilisateur
+                         AND BINARY mot_de_passe = SHA2(@motDePasse, 256)";
 
             commande.Parameters.AddWithValue("@nomUtilisateur", nomUtilisateur);
             commande.Parameters.AddWithValue("@motDePasse", motDePasse);

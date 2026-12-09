@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Projet_final.Dialogs;
 using Projet_final.Models;
 using Projet_final.Pages.Adherent;
 using Projet_final.Pages.Administration.Activites;
@@ -181,17 +182,14 @@ namespace Projet_final
 
         // CONNEXION ADMINISTRATEUR
 
-        private async void mfiConnexionAdministrateur_Click(
-            object sender,
-            RoutedEventArgs e)
+        private async void mfiConnexionAdministrateur_Click(object sender, RoutedEventArgs e)
         {
-            // À remplacer par la boîte de dialogue de connexion.
+            ConnexionAdministrateurDialog dialogue = new ConnexionAdministrateurDialog();
 
-            await afficherMessage(
-                "Connexion administrateur",
-                "La connexion administrateur sera disponible prochainement.");
+            dialogue.XamlRoot = gridPrincipal.XamlRoot;
+
+            await dialogue.ShowAsync();
         }
-
 
         // DÉCONNEXION
 
