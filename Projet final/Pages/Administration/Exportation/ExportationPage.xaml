@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Projet_final.Pages.Administration.Exportation.ExportationPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="#F8F9F8"
+    Loaded="pageExportation_Loaded">
+
+    <ScrollViewer>
+
+        <StackPanel Padding="22" Spacing="25">
+
+            <!-- EN-TETE -->
+
+            <StackPanel Spacing="8">
+
+                <TextBlock Text="Exportation des données"
+                           FontSize="30"
+                           FontWeight="SemiBold"
+                           Foreground="#17211D"/>
+
+                <TextBlock
+                    Text="Exportez les données du centre de loisirs au format CSV."
+                    Foreground="#64746C"
+                    TextWrapping="Wrap"/>
+
+                <Border Background="#166534"
+                        Height="4"
+                        Width="55"
+                        CornerRadius="2"
+                        HorizontalAlignment="Left"/>
+
+            </StackPanel>
+
+
+            <!-- OPTIONS D'EXPORTATION -->
+
+            <Grid ColumnSpacing="20">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+
+                <!-- EXPORTATION DES ADHERENTS -->
+
+                <Border Background="White"
+                        BorderBrush="#D9DEDB"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="25">
+
+                    <StackPanel Spacing="18">
+
+                        <Border Background="#E5F1E8"
+                                Width="55"
+                                Height="55"
+                                CornerRadius="10"
+                                HorizontalAlignment="Left">
+
+                            <SymbolIcon Symbol="People"
+                                        Foreground="#166534"/>
+
+                        </Border>
+
+                        <TextBlock Text="Les adhérents"
+                                   FontSize="23"
+                                   FontWeight="SemiBold"
+                                   Foreground="#17211D"/>
+
+                        <TextBlock
+                            Text="Exportez les renseignements et les coordonnées des adhérents enregistrés."
+                            Foreground="#64746C"
+                            TextWrapping="Wrap"/>
+
+                        <TextBlock Text="Format : CSV (.csv)"
+                                   FontSize="13"
+                                   Foreground="#64746C"/>
+
+                        <Button x:Name="btnExporterAdherents"
+                                Background="#166534"
+                                Foreground="White"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                CornerRadius="6"
+                                Padding="12"
+                                Click="btnExporterAdherents_Click">
+
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="10">
+
+                                <SymbolIcon Symbol="Save"/>
+
+                                <TextBlock Text="Exporter les adhérents"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                    </StackPanel>
+
+                </Border>
+
+
+                <!-- EXPORTATION DES ACTIVITES -->
+
+                <Border Grid.Column="1"
+                        Background="White"
+                        BorderBrush="#D9DEDB"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="25">
+
+                    <StackPanel Spacing="18">
+
+                        <Border Background="#E5F1E8"
+                                Width="55"
+                                Height="55"
+                                CornerRadius="10"
+                                HorizontalAlignment="Left">
+
+                            <SymbolIcon Symbol="List"
+                                        Foreground="#166534"/>
+
+                        </Border>
+
+                        <TextBlock Text="Les activités"
+                                   FontSize="23"
+                                   FontWeight="SemiBold"
+                                   Foreground="#17211D"/>
+
+                        <TextBlock
+                            Text="Exportez le catalogue des activités, leurs catégories et leurs tarifs."
+                            Foreground="#64746C"
+                            TextWrapping="Wrap"/>
+
+                        <TextBlock Text="Format : CSV (.csv)"
+                                   FontSize="13"
+                                   Foreground="#64746C"/>
+
+                        <Button x:Name="btnExporterActivites"
+                                Background="#166534"
+                                Foreground="White"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                CornerRadius="6"
+                                Padding="12"
+                                Click="btnExporterActivites_Click">
+
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="10">
+
+                                <SymbolIcon Symbol="Save"/>
+
+                                <TextBlock Text="Exporter les activités"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+
+            <!-- INFORMATIONS SUR L'EXPORTATION -->
+
+            <Border Background="#EFF3F1"
+                    CornerRadius="8"
+                    Padding="18">
+
+                <StackPanel Spacing="8">
+
+                    <TextBlock Text="À propos de l'exportation"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#15382F"/>
+
+                    <TextBlock
+                        Text="Les fichiers CSV peuvent être ouverts dans Microsoft Excel. Vous pourrez choisir leur emplacement d'enregistrement."
+                        TextWrapping="Wrap"
+                        Foreground="#64746C"/>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
+</Page>

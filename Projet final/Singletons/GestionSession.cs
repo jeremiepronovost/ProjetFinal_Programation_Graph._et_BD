@@ -23,6 +23,8 @@ namespace Projet_final.Singletons
         {
         }
 
+        public static MainWindow FenetrePrincipale { get; set; }
+
         public static GestionSession getInstance()
         {
             if (instance == null)

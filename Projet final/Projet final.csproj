@@ -29,6 +29,7 @@
     <None Remove="Pages\Administration\Adherents\NouveauAdherentPage.xaml" />
     <None Remove="Pages\Administration\Administrateurs\NouvelAdministrateurPage.xaml" />
     <None Remove="Pages\Administration\Categories\CategoriesPage.xaml" />
+    <None Remove="Pages\Administration\Exportation\ExportationPage.xaml" />
     <None Remove="Pages\Administration\Seances\DetailsSeancePage.xaml" />
     <None Remove="Pages\Administration\Seances\ModifierSeancePage.xaml" />
     <None Remove="Pages\Administration\Seances\NouvelleSeancePage.xaml" />
@@ -180,6 +181,11 @@
   </ItemGroup>
   <ItemGroup>
     <Page Update="Pages\Connexion\ConnexionAdherentPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Pages\Administration\Exportation\ExportationPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

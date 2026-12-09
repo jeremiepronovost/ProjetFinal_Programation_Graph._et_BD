@@ -7,6 +7,7 @@ using Projet_final.Pages.Administration.Activites;
 using Projet_final.Pages.Administration.Adherents;
 using Projet_final.Pages.Administration.Administrateurs;
 using Projet_final.Pages.Administration.Categories;
+using Projet_final.Pages.Administration.Exportation;
 using Projet_final.Pages.Administration.Statistiques;
 using Projet_final.Pages.Connexion;
 using Projet_final.Pages.Public;
@@ -23,7 +24,8 @@ namespace Projet_final
         {
             this.InitializeComponent();
 
-            
+            GestionSession.FenetrePrincipale = this;
+
             session.SessionChangee += rafraichirMenu;
 
             // Affichage initial (aucun utilisateur connecté au démarrage).
@@ -94,6 +96,15 @@ namespace Projet_final
                     if (session.EstAdministrateur)
                     {
                         mainFrame.Navigate(typeof(StatistiquesPage));
+                    }
+
+                    break;
+
+                case "exportation":
+
+                    if (session.EstAdministrateur)
+                    {
+                        mainFrame.Navigate(typeof(ExportationPage));
                     }
 
                     break;

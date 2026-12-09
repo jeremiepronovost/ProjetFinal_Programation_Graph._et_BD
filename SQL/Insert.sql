@@ -62,7 +62,6 @@ VALUES
 
 
 
-
 INSERT INTO inscription (numero_adherent, id_seance, note_appreciation)
 VALUES
 -- Alexandre : 5 séances
