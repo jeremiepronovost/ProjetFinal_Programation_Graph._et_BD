@@ -70,7 +70,6 @@
                         <DatePicker x:Name="dpDateSeance"
                                     Header="Date de la séance"
                                     HorizontalAlignment="Left"
-                                    Language="fr-CA"
                                     />
 
                         <TextBlock x:Name="tbErreurDateSeance"
@@ -96,7 +95,6 @@
                             <TimePicker x:Name="tpHeureDebut"
                                         Header="Heure de début"
                                         HorizontalAlignment="Left"
-                                        Language="fr-CA"
                                         />
 
                             <TextBlock x:Name="tbErreurHeureDebut"
@@ -112,7 +110,6 @@
                             <TimePicker x:Name="tpHeureFin"
                                         Header="Heure de fin"
                                         HorizontalAlignment="Left"
-                                        Language="fr-CA"
                                         />
 
                             <TextBlock x:Name="tbErreurHeureFin"

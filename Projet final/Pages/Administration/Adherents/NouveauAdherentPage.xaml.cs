@@ -19,7 +19,6 @@ namespace Projet_final.Pages.Administration.Adherents
 
         public NouveauAdherentPage()
         {
-            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = "fr-CA";
             this.InitializeComponent();
             dpDateNaissance.MaxYear = DateTime.Today.AddYears(-18);
 
