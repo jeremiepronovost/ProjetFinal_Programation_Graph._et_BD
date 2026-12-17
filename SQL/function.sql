@@ -34,3 +34,55 @@ END//
 DELIMITER ;
 
 
+
+
+DROP FUNCTION IF EXISTS nombre_inscription_Adherent;
+
+DELIMITER //
+CREATE FUNCTION moyenne_note_seance(idAdherent VARCHAR(11)) RETURNS INT
+BEGIN
+    DECLARE nbInscription INT;
+
+SELECT count(id_seance) INTO nbInscription
+FROM inscription i
+INNER JOIN adherent a on i.numero_adherent = a.numero_adherent
+WHERE a.numero_adherent = idAdherent;
+
+RETURN nbInscription;
+END//
+DELIMITER ;
+
+
+
+DROP FUNCTION IF EXISTS nombre_Sceance_Activiter;
+
+DELIMITER //
+CREATE FUNCTION nombre_Sceance_Activiter(idActiviter int) RETURNS INT
+BEGIN
+    DECLARE nbSceance INT;
+
+SELECT count(id_seance) INTO nbSceance
+FROM activite a
+INNER JOIN seance s on a.id_activite = s.id_activite
+WHERE a.id_activite = idActiviter;
+
+RETURN nbSceance;
+END//
+DELIMITER ;
+
+
+DROP FUNCTION IF EXISTS Cout_Total_Activiter;
+
+DELIMITER //
+CREATE FUNCTION nombre_Sceance_Activiter() RETURNS DOUBLE
+BEGIN
+    DECLARE Prix DOUBLE;
+
+SELECT sum(cout_organisation) INTO Prix
+FROM activite 
+;
+RETURN Prix;
+END//
+DELIMITER ;
+
+
